@@ -1,74 +1,99 @@
 import * as React from "react";
-import { LogOut, LayoutDashboard, ShoppingCart, Building2 } from "lucide-react";
-
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { Link } from "react-router-dom";
+
+import { HandleRoutes } from "../../routes/index";
+import { Link, useLocation } from "react-router-dom";
+import { Context } from "@/hooks/Context";
+import { Button } from "../ui/button";
 
 export function AppSidebar({ ...props }) {
+  const location = useLocation();
+  const { removeToken } = React.useContext(Context);
+  const allRoutes = HandleRoutes();
+  // فلتر الصفحات اللي عندها name (routes أو headers)
+  const sidebarItems = allRoutes.filter(
+    (route) => route.name && (route.path || route.type === "header")
+  );
+
+  const handleLogout = () => {
+    removeToken();
+    window.location.href = "/login";
+  };
+
   return (
     <Sidebar {...props} dir="rtl" className="border-r">
       {/* العنوان */}
-      <SidebarHeader className="border-b p-4">
-        <h2 className="text-lg font-bold">القائمة الرئيسية</h2>
+      <SidebarHeader className="border-b p-3">
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <img src="WhatsApp Image 2025-11-19 at 14.04.54.jpeg" alt="title" />
+          </div>
+          <div className="flex flex-col">
+            <h2 className="text-base font-bold">نظام الإدارة</h2>
+            <p className="text-xs text-muted-foreground">لوحة التحكم</p>
+          </div>
+        </div>
       </SidebarHeader>
 
       {/* المحتوى */}
       <SidebarContent>
-        <SidebarGroup className="mt-4 ">
+        <SidebarGroup>
+          <SidebarGroupLabel className="px-2 py-2 font-medium mr-2  underline">
+            القائمة الرئيسية
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton asChild>
-                    <Link to="/" className="flex items-center gap-2">
-                      <LayoutDashboard className="w-4 h-4" />
-                      الجهات المستفيدة
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
+              {sidebarItems.map((item, index) => {
+                // إذا كان header
+                if (item.type === "header") {
+                  return (
+                    <div
+                      key={index}
+                      className="px-2 py-2 font-medium mr-  underline"
+                    >
+                      <h3 className="text-[12px]  text-muted-foreground">
+                        {item.name}
+                      </h3>
+                    </div>
+                  );
+                }
 
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton asChild>
-                    <Link to="/ministrys" className="flex items-center gap-2">
-                      <ShoppingCart className="w-4 h-4" />
-                      الوزارات
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-
-                <SidebarMenuSubItem>
-                  <SidebarMenuSubButton asChild>
-                    <Link to="/users" className="flex items-center gap-2">
-                      <Building2 className="w-4 h-4" />
-                      إدارة السمتخدمين
-                    </Link>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              </SidebarMenuItem>
+                // إذا كان route عادي
+                const isActive = location.pathname === item.path;
+                const Icon = item.icon;
+                return (
+                  <SidebarMenuItem key={item.path}>
+                    <SidebarMenuButton asChild isActive={isActive}>
+                      <Link to={item.path} className="flex items-center gap-3">
+                        <Icon className="h-4 w-4" />
+                        <span className="font-medium">{item.name}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
-      {/* زر تسجيل الخروج */}
+      {/* معلومات المستخدم وتسجيل الخروج */}
       <SidebarFooter className="border-t p-4">
-        <button className="flex items-center justify-center gap-2 w-full rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors px-4 py-2.5 font-medium">
-          <LogOut className="h-4 w-4" />
-          <span>تسجيل الخروج</span>
-        </button>
+        <Button onClick={handleLogout} className="w-full">
+          تسجيل الخروج
+        </Button>
       </SidebarFooter>
 
       <SidebarRail />

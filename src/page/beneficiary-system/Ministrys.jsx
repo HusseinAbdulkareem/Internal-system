@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Trash2, MoreHorizontal, Search } from "lucide-react";
+import { MoreHorizontal, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,47 +17,81 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import UpdateMinistrys from "@/components/table-ministrys/UpdateMinistrys";
-import AddMinistrys from "@/components/table-ministrys/AddMinistrys";
-import DeleteMinistrys from "@/components/table-ministrys/DeleteMinistrys";
+import UpdateMinistrys from "@/components/Beneficiary-System/table-ministrys/UpdateMinistrys";
+import AddMinistrys from "@/components/Beneficiary-System/table-ministrys/AddMinistrys";
+import DeleteMinistrys from "@/components/Beneficiary-System/table-ministrys/DeleteMinistrys";
+import { Min } from "@/api/route";
+import { useQuery } from "@tanstack/react-query";
+import LoadingScreen from "@/components/ui/LoadingScreen";
+import { useState, useMemo } from "react";
+import Error from "@/components/ui/Error";
 
-const orders = [
-  {
-    id: "ORD-001",
-    MinistrysName: "شركة التقنية الحديثة",
-    phone: "000000000 ",
-    email: "info@techmodern.com",
-    ministry: "وزارة التعليم",
-    entity: "الجهة الأولى",
-  },
-];
+export default function Miinistrys() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const configQuery = Min();
+  const { data, isLoading, isError, refetch } = useQuery(configQuery);
 
-export default function Ministrys() {
+  const filteredData = useMemo(() => {
+    if (!data) return [];
+    if (!searchQuery.trim()) return data;
+
+    return data.filter((ministry) =>
+      ministry.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [data, searchQuery]);
+
+  if (isLoading) {
+    return (
+      <div>
+        <LoadingScreen />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return <Error onRetry={refetch} showHomeButton />;
+  }
   return (
     <div className="w-full space-y-6 p-6">
-      {/*  البحث والفلترة */}
+      {/*  Filter and Add */}
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div className="relative w-full">
           <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="ابحث باسم العميل..." className="pr-10 h-11" />
+          <Input
+            placeholder="ابحث باسم الوزارة..."
+            className="pr-10 h-11"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
 
         <div className="w-full sm:w-auto">
-          <AddMinistrys />
+          <AddMinistrys refetch={refetch} />
         </div>
       </div>
 
-      {/* الجدول */}
+      {/* table */}
       <div className="rounded-xl border shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
-                  التسلسل
+                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[40px]">
+                  #
                 </TableHead>
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[180px]">
                   اسم الوزارة
+                </TableHead>
+
+                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[180px]">
+                  البريد الإلكتروني
+                </TableHead>
+
+                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
+                  رقم الهاتف
+                </TableHead>
+                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
+                  العنوان
                 </TableHead>
 
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
@@ -66,25 +100,34 @@ export default function Ministrys() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {orders.length === 0 ? (
+              {filteredData.length === 0 ? (
                 <TableRow>
                   <TableCell
-                    colSpan={6}
+                    colSpan={11}
                     className="text-center py-8 text-muted-foreground"
                   >
                     لا توجد نتائج
                   </TableCell>
                 </TableRow>
               ) : (
-                orders.map((order) => (
-                  <TableRow key={order.id} className="">
+                filteredData.map((ministry, index) => (
+                  <TableRow key={ministry.id}>
                     <TableCell className="text-center font-mono font-semibold text-primary">
-                      {order.id}
+                      {index + 1}
                     </TableCell>
                     <TableCell className="text-center">
-                      <p className="font-medium text-base">
-                        {order.MinistrysName}
-                      </p>
+                      {ministry.name || "-"}
+                    </TableCell>
+
+                    <TableCell className="text-center">
+                      {ministry.email || "-"}
+                    </TableCell>
+
+                    <TableCell className="text-center ">
+                      {ministry.phone || "-"}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      {ministry.address || "-"}
                     </TableCell>
 
                     <TableCell className="text-center">
@@ -98,23 +141,27 @@ export default function Ministrys() {
                             <MoreHorizontal className="h-5 w-5" />
                           </Button>
                         </DropdownMenuTrigger>
-
                         <DropdownMenuContent
                           align="end"
                           className="w-48 ml-6 mt-1"
                         >
                           <DropdownMenuLabel>الإجراءات</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-
                           <DropdownMenuItem asChild>
-                            <UpdateMinistrys />
+                            <UpdateMinistrys
+                              data={ministry}
+                              refetch={refetch}
+                            />
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             asChild
                             className="text-destructive focus:text-destructive"
                           >
-                            <DeleteMinistrys />
+                            <DeleteMinistrys
+                              refetch={refetch}
+                              data={ministry}
+                            />
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>

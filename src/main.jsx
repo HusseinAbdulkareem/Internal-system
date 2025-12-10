@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/Sidebar/theme-provider.jsx";
 import { ContextProvider } from "./hooks/Context";
 import "./index.css";
 import App from "./App.jsx";
-
+import { Toaster } from "react-hot-toast";
 import { BrowserRouter } from "react-router-dom";
 const queryClient = new QueryClient();
 
@@ -14,6 +14,13 @@ createRoot(document.getElementById("root")).render(
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <App />
+          <Toaster
+            position="top-center"
+            reverseOrder={false}
+            toastOptions={{
+              duration: 1000,
+            }}
+          />
         </BrowserRouter>
       </QueryClientProvider>
     </ContextProvider>

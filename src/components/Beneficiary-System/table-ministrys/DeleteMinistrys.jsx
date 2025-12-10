@@ -1,5 +1,5 @@
 import React from "react";
-
+import { handleDeleteStatus } from "../../../api/apiStatus";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,11 +11,35 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { AlertTriangle, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
+import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { useAxios } from "@/hooks/useAxios";
 
-export default function DeleteDashboard() {
+export default function DeleteMinistrys({ refetch, data }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const axios = useAxios();
+
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+      const response = await axios.delete(`/contacts/ministries/${data.id}`);
+      const ok = handleDeleteStatus(response, refetch);
+      if (ok) {
+        refetch();
+        setIsOpen(false);
+      }
+    } catch (error) {
+      if (error.response) {
+        handleDeleteStatus(error.response);
+      } else {
+        toast("حدث خطأ أثناء العملية");
+      }
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen} dir="rtl">
@@ -42,26 +66,44 @@ export default function DeleteDashboard() {
 
           <DialogDescription className="text-base text-muted-foreground text-center">
             <span className="font-semibold text-foreground mt-1 inline-block underline">
-              سيتم حذف هذا المستخدم نهائيًا.
+              {data.name}
             </span>
             <br />
             <br />
-            هل أنت متأكد من رغبتك في حذف هذا المستخدم؟
+            هل أنت متأكد من رغبتك في حذف هذه الوزارة؟
           </DialogDescription>
         </DialogHeader>
 
-        {/* Footer  */}
+        {/* Footer */}
         <DialogFooter className="gap-2 sm:gap-2 text-right">
           <div className="flex gap-2 w-full sm:w-full">
             <DialogClose asChild>
-              <Button variant="outline" className="flex-1">
+              <Button
+                variant="outline"
+                className="flex-1"
+                disabled={isDeleting}
+              >
                 إلغاء
               </Button>
             </DialogClose>
 
-            <Button variant="destructive" className="flex-1 gap-2">
-              <Trash2 className="h-4 w-4" />
-              حذف المستخدم
+            <Button
+              variant="destructive"
+              className="flex-1 gap-2"
+              onClick={handleDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  جاري الحذف...
+                </>
+              ) : (
+                <>
+                  <Trash2 className="h-4 w-4" />
+                  حذف الوزارة
+                </>
+              )}
             </Button>
           </div>
         </DialogFooter>

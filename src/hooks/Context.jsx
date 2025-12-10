@@ -1,37 +1,43 @@
 import React, { createContext, useEffect, useState } from "react";
-import Cookies from "js-cookie";
 export const Context = createContext(null);
 export const ContextProvider = ({ children }) => {
-  const [token, setToken] = useState(Cookies.get("token") || null);
-  const [userToken, setUserToken] = useState(
-    Cookies.get("user") ? JSON.parse(Cookies.get("user")) : null
+  const [token, setToken] = useState(
+    localStorage.getItem("accessToken") ||
+      localStorage.getItem("accessToken") ||
+      null
   );
+  const [userToken, setUserToken] = useState(() => {
+    const user = localStorage.getItem("user");
+    return user ? JSON.parse(user) : null;
+  });
+
+  const userType = userToken?.userRole?.role?.name;
 
   useEffect(() => {
     if (token) {
-      Cookies.set("token", token, {
-        expires: 7,
-      });
+      localStorage.setItem("token", token, { expires: 1 });
+      localStorage.setItem("accessToken", token);
     } else {
-      Cookies.remove("token");
+      localStorage.removeItem("token");
+      localStorage.removeItem("accessToken");
     }
 
     if (userToken) {
-      Cookies.set("user", JSON.stringify(userToken), {
-        expires: 7,
-      });
+      localStorage.setItem("user", JSON.stringify(userToken), { expires: 1 });
     } else {
-      Cookies.remove("user");
+      localStorage.removeItem("user");
     }
   }, [token, userToken]);
 
   const removeToken = () => {
     setToken(null);
-    Cookies.remove("token");
+    localStorage.removeItem("token");
+    localStorage.removeItem("accessToken");
   };
+
   const removeUserToken = () => {
     setUserToken(null);
-    Cookies.remove("user");
+    localStorage.removeItem("user");
   };
 
   const value = {
@@ -41,6 +47,7 @@ export const ContextProvider = ({ children }) => {
     setUserToken,
     removeToken,
     removeUserToken,
+    userType,
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

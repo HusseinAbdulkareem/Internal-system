@@ -1,12 +1,12 @@
 import axios from "axios";
-import Cookies from "js-cookie";
 
 export const useAxios = () => {
-  const token = Cookies.get("token");
+  const token = localStorage.getItem("accessToken") || localStorage.getItem("token");
 
   const api = axios.create({
-    // baseURL: "https://citizen-api.gcdev.co/api/",
-    // baseURL: "https://services-api.gcc.iq/api/",
+    // baseURL: "http://192.168.100.198:4000/api/",
+    baseURL: "http://82.112.227.155:5008/api/",
+
     headers: {
       "Content-Type": "application/json",
       ...(token && { Authorization: `Bearer ${token}` }),
@@ -25,7 +25,7 @@ export const useAxios = () => {
 
   api.interceptors.request.use(
     (config) => {
-      const token = Cookies.get("token");
+      const token = localStorage.getItem("accessToken") || localStorage.getItem("token");
       if (token) config.headers.Authorization = `Bearer ${token}`;
       return config;
     },

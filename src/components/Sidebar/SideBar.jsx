@@ -4,8 +4,12 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, Bell, Settings, Search } from "lucide-react";
 import { useTheme } from "@/components/Sidebar/theme-provider.jsx";
+import { Button } from "@/components/ui/button";
+
+import Notifications from "./Notifications";
+import { Link } from "react-router-dom";
 
 export default function SideBar({ children }) {
   const { theme, setTheme } = useTheme();
@@ -13,35 +17,63 @@ export default function SideBar({ children }) {
   return (
     <SidebarProvider>
       <SidebarInset>
-        <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
-          {/* Theme toggle  */}
-          <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
-            <button
-              className={`rounded-md p-2 transition-colors ${
-                theme === "light"
-                  ? "bg-background shadow-sm"
-                  : "hover:bg-background"
-              }`}
-              onClick={() => setTheme("light")}
-            >
-              <Sun className="h-4 w-4" />
-            </button>
-            <button
-              className={`rounded-md p-2 transition-colors ${
-                theme === "dark"
-                  ? "bg-background shadow-sm"
-                  : "hover:bg-background"
-              }`}
-              onClick={() => setTheme("dark")}
-            >
-              <Moon className="h-4 w-4" />
-            </button>
+        <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-3 border-b px-4 lg:px-6 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
+          {/* زر القائمة للموبايل */}
+          <div className="flex items-center gap-2">
+            {/* <SidebarTrigger className="lg:hidden hover:bg-muted transition-colors" /> */}
+            <h2 className="text-base font-bold lg:hidden">نظام الإدارة</h2>
           </div>
 
-          <SidebarTrigger className="-mr-1 ml-auto rotate-180" />
+          {/* الأزرار على اليمين */}
+          <div className="flex items-center gap-2">
+            {/* Theme toggle  */}
+            <div className="hidden sm:flex items-center gap-1 rounded-lg bg-muted/50 p-1 border shadow-sm">
+              <button
+                className={`rounded-md p-2 transition-all duration-200 ${
+                  theme === "light"
+                    ? "bg-background shadow-md scale-105"
+                    : "hover:bg-background/50"
+                }`}
+                onClick={() => setTheme("light")}
+                title="الوضع الفاتح"
+              >
+                <Sun className="h-4 w-4" />
+              </button>
+              <button
+                className={`rounded-md p-2 transition-all duration-200 ${
+                  theme === "dark"
+                    ? "bg-background shadow-md scale-105"
+                    : "hover:bg-background/50"
+                }`}
+                onClick={() => setTheme("dark")}
+                title="الوضع الداكن"
+              >
+                <Moon className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* notification */}
+            <Notifications />
+
+            {/*  users */}
+            <Link to="/users" className="hidden sm:block">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hover:bg-muted transition-colors"
+              >
+                <Settings className="h-5 w-5" />
+              </Button>
+            </Link>
+
+            <SidebarTrigger className="hidden lg:block -mr-1 rotate-180 hover:bg-muted transition-colors" />
+          </div>
         </header>
+
+        {/* المحتوى الرئيسي */}
         <div className="flex-1 overflow-auto">{children}</div>
       </SidebarInset>
+
       <AppSidebar side="right" />
     </SidebarProvider>
   );
