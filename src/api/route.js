@@ -105,8 +105,6 @@ export function Entitie() {
   };
 }
 
-
-
 // Fetch all contacts with pagination
 export function Contacts(
   page = 1,
@@ -178,6 +176,26 @@ export function GetAllDailyReports({ page = 1, limit = 10 } = {}) {
     },
     // staleTime: 10 * 60 * 1000,
     // cacheTime: 15 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  };
+}
+
+// Fetch single daily report by id
+export function GetDailyReportById(id) {
+  const axios = useAxios();
+  return {
+    queryKey: ["daily-report", id],
+    queryFn: async () => {
+      try {
+        const response = await axios.get(`daily-reports/${id}`);
+        return response.data?.data;
+      } catch (error) {
+        console.error("Error fetching daily report by id:", error);
+        return null;
+      }
+    },
+    staleTime: 10 * 60 * 1000,
+    cacheTime: 15 * 60 * 1000,
     refetchOnWindowFocus: false,
   };
 }

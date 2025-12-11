@@ -40,7 +40,6 @@ export default function Login() {
         setUserToken(response.data?.data);
         toast.success("تم تسجيل الدخول بنجاح ", { duration: 700 });
 
-        // توجيه حسب نوع المستخدم - نقرأ من response مباشرة
         const userRole = response.data?.data?.userRole?.role?.name;
         if (userRole === "Super Admin") {
           navigate("/reports-dashboard");
@@ -48,7 +47,7 @@ export default function Login() {
           navigate("/");
         }
       } else if (response.status === 400 || response.status === 401) {
-        toast.error("البريد الإلكتروني أو كلمة المرور غير صحيحة ");
+        toast.error(" اسم المستخدم أو كلمة المرور غير صحيحة ");
       } else if (response.status === 403) {
         toast.error("ليس لديك إذن بالوصول ");
       } else if (response.status === 404) {

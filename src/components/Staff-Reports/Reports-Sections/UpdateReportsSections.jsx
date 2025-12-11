@@ -32,13 +32,11 @@ export default function UpdateReportsSections({ data, refetch }) {
       const response = await axios.put(`departments/${data.id}`, formData);
       const ok = handlePutStatus(response, refetch);
       if (ok) {
-        toast.success("تم تحديث القسم بنجاح");
-        refetch();
         setOpen(false);
       }
     } catch (error) {
       if (error.response) {
-        handlePutStatus(error.response);
+        handlePutStatus(error.response, refetch);
       } else {
         toast.error("حدث خطأ أثناء العملية");
       }
@@ -69,9 +67,12 @@ export default function UpdateReportsSections({ data, refetch }) {
               id="section-name"
               name="name"
               value={formData.name}
-              onChange={(e) => setFormData(e.target.value)}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
               disabled={isLoading}
               placeholder="أدخل اسم القسم"
+              required
             />
           </div>
 
@@ -81,7 +82,9 @@ export default function UpdateReportsSections({ data, refetch }) {
               id="section-description"
               name="description"
               value={formData.description}
-              onChange={(e) => setFormData(e.target.value)}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               disabled={isLoading}
               placeholder="أدخل وصف القسم"
             />

@@ -223,7 +223,7 @@ export default function Dashboard() {
         </div>
 
         {/* pagination */}
-        {pagination && (
+        {pagination > 10 && (
           <div className="flex items-center justify-center gap-6 py-6 rounded-b-xl border-t">
             <Button
               variant="outline"

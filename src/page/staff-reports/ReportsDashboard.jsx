@@ -26,6 +26,7 @@ import Error from "@/components/ui/Error";
 
 export default function ReportsDashboard() {
   const [expandedId, setExpandedId] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const configQuery = GetAllDailyReports();
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
 
@@ -42,6 +43,11 @@ export default function ReportsDashboard() {
   }
 
   const employees = data || [];
+
+  const filteredEmployees = employees.filter((employee) => {
+    const fullName = employee?.user?.fullName || "";
+    return fullName.toLowerCase().includes(searchQuery.toLowerCase());
+  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -61,26 +67,14 @@ export default function ReportsDashboard() {
         {/* Filter and Add */}
         <Card>
           <CardContent className="p-3 sm:p-4">
-            <div className=" space-y-3">
-              <div className="relative grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="relative">
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                 <Input
                   placeholder="ابحث عن موظف..."
                   className="pr-10 h-10 sm:h-11 text-sm sm:text-base"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
-
-                <Select>
-                  <SelectTrigger className="h-10 sm:h-11 text-sm sm:text-sm">
-                    <Filter className="h-3 w-3 sm:h-4 sm:w-4 ml-2" />
-                    <SelectValue placeholder="الحالة" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">جميع الحالات</SelectItem>
-                    <SelectItem value="completed">أكمل التقارير</SelectItem>
-                    <SelectItem value="pending">لم يكمل التقارير</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
             </div>
           </CardContent>
         </Card>
@@ -92,12 +86,13 @@ export default function ReportsDashboard() {
               قائمة الموظفين
             </h2>
             <Badge variant="secondary" className="text-sm">
-              {employees.length} موظف
+              {filteredEmployees.length} موظف
             </Badge>
           </div>
 
           <div className="space-y-2 sm:space-y-3">
-            {employees.map((employee) => (
+            {filteredEmployees.length > 0 ? (
+              filteredEmployees.map((employee) => (
               <Card
                 key={employee.id}
                 className="hover:shadow-md transition-all duration-200 overflow-hidden"
@@ -231,7 +226,16 @@ export default function ReportsDashboard() {
                     )}
                 </CardContent>
               </Card>
-            ))}
+            ))
+            ) : (
+              <Card>
+                <CardContent className="p-8 text-center">
+                  <p className="text-muted-foreground">
+                    لا توجد نتائج للبحث عن "{searchQuery}"
+                  </p>
+                </CardContent>
+              </Card>
+            )}
           </div>
         </div>
       </div>

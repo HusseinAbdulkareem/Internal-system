@@ -13,7 +13,7 @@ function Layout() {
       <div className="p-6" dir="rtl">
         <Suspense fallback={<LoadingScreen />}>
           <Routes>
-            {routes.map((route) => (
+            {routes?.map((route) => (
               <Route
                 key={route.path}
                 path={route.path}

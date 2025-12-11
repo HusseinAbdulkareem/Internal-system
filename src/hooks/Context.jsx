@@ -12,7 +12,8 @@ export const ContextProvider = ({ children }) => {
   });
 
   const userType = userToken?.userRole?.role?.name;
-
+  const UserInfo = userToken?.user?.fullName;
+  const id = userToken?.user?.id;
   useEffect(() => {
     if (token) {
       localStorage.setItem("token", token, { expires: 1 });
@@ -48,6 +49,8 @@ export const ContextProvider = ({ children }) => {
     removeToken,
     removeUserToken,
     userType,
+    UserInfo,
+    id,
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

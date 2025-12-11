@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,8 +28,10 @@ import ReportDeatils from "@/components/Staff-Reports/Reports/ReportDeatils";
 import UpdateReport from "@/components/Staff-Reports/Reports/UpdateReport";
 import DeleteReport from "@/components/Staff-Reports/Reports/DeleteReport";
 import Error from "@/components/ui/Error";
+import { Context } from "@/hooks/Context";
 
 export default function Reports() {
+  const { id } = useContext(Context);
   const [page, setPage] = useState(1);
   const limit = 10;
   const configQuery = GetAllDailyReports({ page, limit });
@@ -48,7 +50,10 @@ export default function Reports() {
     return <Error onRetry={refetch} showHomeButton />;
   }
 
-  const reports = data || [];
+  const allReports = data || [];
+  const reports = id
+    ? allReports.filter((report) => report?.user?.id === id)
+    : allReports;
 
   return (
     <div className="min-h-screen bg-background p-4 sm:p-6">

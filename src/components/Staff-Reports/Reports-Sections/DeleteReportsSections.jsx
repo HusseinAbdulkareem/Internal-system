@@ -28,14 +28,14 @@ export default function DeleteReportsSections({ data, refetch }) {
       const response = await axios.delete(`departments/${data.id}`);
       const ok = handleDeleteStatus(response, refetch);
       if (ok) {
-        refetch();
         setIsOpen(false);
+        refetch();
       }
     } catch (error) {
       if (error.response) {
-        handleDeleteStatus(error.response);
+        handleDeleteStatus(error.response, refetch);
       } else {
-        toast("حدث خطأ أثناء الحذف ");
+        toast.error("حدث خطأ أثناء الحذف");
       }
     } finally {
       setIsDeleting(false);

@@ -71,6 +71,16 @@ export default function AddDashboard({ refetch, ministries, entities }) {
       return;
     }
 
+    if (form.ministryId === "") {
+      toast("اسم الوزارة  مطلوب");
+      return;
+    }
+
+    if (form.entityId === "") {
+      toast("  التشكيل مطلوب");
+      return;
+    }
+
     setIsLoading(true);
 
     try {

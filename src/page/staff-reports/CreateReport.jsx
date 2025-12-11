@@ -16,6 +16,7 @@ import { Departments } from "@/api/route";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import { translateErrorMessage } from "@/api/apiStatus";
 export default function CreateReport() {
   const queryConfig = Departments();
   const { data, isLoading, isError } = useQuery(queryConfig);
@@ -91,11 +92,12 @@ export default function CreateReport() {
       });
     },
     onError: (error) => {
-      toast.error(
+      const backendMsg =
         error.response?.data?.error?.message ||
-          error.response?.data?.message ||
-          "حدث خطأ أثناء إنشاء التقرير"
-      );
+        error.response?.data?.message ||
+        "حدث خطأ أثناء إنشاء التقرير";
+      const errorMsg = translateErrorMessage(backendMsg);
+      toast.error(errorMsg);
     },
   });
 

@@ -1,7 +1,8 @@
 import axios from "axios";
 
 export const useAxios = () => {
-  const token = localStorage.getItem("accessToken") || localStorage.getItem("token");
+  const token =
+    localStorage.getItem("accessToken") || localStorage.getItem("token");
 
   const api = axios.create({
     // baseURL: "http://192.168.100.198:4000/api/",
@@ -25,7 +26,8 @@ export const useAxios = () => {
 
   api.interceptors.request.use(
     (config) => {
-      const token = localStorage.getItem("accessToken") || localStorage.getItem("token");
+      const token =
+        localStorage.getItem("accessToken") || localStorage.getItem("token");
       if (token) config.headers.Authorization = `Bearer ${token}`;
       return config;
     },

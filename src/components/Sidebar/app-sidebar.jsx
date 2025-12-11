@@ -75,9 +75,9 @@ export function AppSidebar({ ...props }) {
                 const Icon = item.icon;
                 return (
                   <SidebarMenuItem key={item.path}>
-                    <SidebarMenuButton asChild isActive={isActive}>
-                      <Link to={item.path} className="flex items-center gap-3">
-                        <Icon className="h-4 w-4" />
+                    <SidebarMenuButton asChild isActive={isActive} className="py-5">
+                      <Link to={item.path} className="flex items-center gap-3 ">
+                        <Icon className="h-4 w-4 " />
                         <span className="font-medium">{item.name}</span>
                       </Link>
                     </SidebarMenuButton>
