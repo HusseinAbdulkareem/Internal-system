@@ -11,10 +11,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { handleDeleteStatus } from "../../../api/apiStatus";
 import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
+import toast from "react-hot-toast";
 
 export default function DeleteDashboard({ refetch, data }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,17 +28,24 @@ export default function DeleteDashboard({ refetch, data }) {
         `contacts/beneficiary-contacts/${data.id}`
       );
 
-      const IsOk = handleDeleteStatus(response, refetch);
-      if (IsOk) {
-        refetch();
-        setIsOpen(false);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handleDeleteStatus(error.response);
-      } else {
-        alert("حدث خطأ أثناء الحذف ❌", error);
-      }
+
+      toast("تم الحذف ");
+
+      refetch();
+      setIsOpen(false);
+    } catch {
+      toast("حدث خطأ أثناء الحذف ");
     } finally {
       setIsDeleting(false);
     }

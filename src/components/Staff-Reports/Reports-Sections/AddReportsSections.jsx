@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAxios } from "@/hooks/useAxios";
 import { useState } from "react";
-import { handlePostStatus } from "../../../api/apiStatus";
+import toast from "react-hot-toast";
 export default function AddReportsSections({ refetch }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoding] = useState(false);
@@ -29,18 +29,24 @@ export default function AddReportsSections({ refetch }) {
     e.preventDefault();
     try {
       const response = await axios.post("departments", formData);
-      const Ok = handlePostStatus(response, refetch);
-      if (Ok) {
-        refetch();
-        setOpen(false);
-        setFormData({ name: "", description: "" });
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (err) {
-      if (err.response) {
-        handlePostStatus(err.response);
-      } else {
-        alert("حدث خطأ أثناء الإرسال ❌", err);
-      }
+
+      toast("تم اضافة قسم جديد");
+      refetch();
+      setOpen(false);
+      setFormData({ name: "", description: "" });
+    } catch {
+      toast("حدث خطأ أثناء الإرسال ");
       setLoding(false);
     }
   };

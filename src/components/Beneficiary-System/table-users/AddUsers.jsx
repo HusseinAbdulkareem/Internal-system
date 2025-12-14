@@ -21,6 +21,7 @@ import {
 import { useAxios } from "@/hooks/useAxios";
 import { GetAllRoles, Departments } from "@/api/route";
 import { useQuery } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 export default function AddUsers({ refetch }) {
   const axios = useAxios();
@@ -73,6 +74,16 @@ export default function AddUsers({ refetch }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(
+      formData.username
+    );
+
+    if (hasArabic) {
+      toast("اسم المستخدم لا يمكن أن يحتوي على أحرف عربية");
+      return;
+    }
+
     setLoading(true);
     try {
       const dataToSend = {
@@ -83,16 +94,20 @@ export default function AddUsers({ refetch }) {
       };
 
       const response = await axios.post("users", dataToSend);
-      if (response.status === 200 || response.status === 201) {
-        refetch();
-        setOpen(false);
-        resetForm();
-      } else {
-        alert(`فشل إنشاء المستخدم بسبب: ${response.data.message}`);
+
+      if (response.status >= 400) {
+        toast(response.data?.error?.message || "حدث خطأ أثناء إنشاء المستخدم");
+        return;
       }
+
+      refetch();
+      setOpen(false);
+      resetForm();
     } catch (error) {
-      console.error("Error creating user:", error);
-      alert("حدث خطأ أثناء إنشاء المستخدم");
+      const errorMsg = error.response?.data?.error?.message;
+
+      ("حدث خطأ أثناء إنشاء المستخدم");
+      toast.error(errorMsg);
     } finally {
       setLoading(false);
     }

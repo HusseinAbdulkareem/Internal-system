@@ -63,38 +63,9 @@ export default function Reports() {
             تقارير الموظفين
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground">
-            عرض جميع التقارير اليومية للموظفين
+            عرض جميع التقارير اليومية للموظف
           </p>
         </div>
-
-        {/* fillter  */}
-        <Card className="mb-6">
-          <CardContent className="p-3 sm:p-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="relative">
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                <Input
-                  placeholder="ابحث عن موظف بالاسم..."
-                  className="pr-10 h-10 sm:h-11 text-sm sm:text-base"
-                />
-              </div>
-
-              <Select>
-                <SelectTrigger className="h-10 sm:h-11 text-xs sm:text-sm">
-                  <Filter className="h-3 w-3 sm:h-4 sm:w-4 ml-2" />
-                  <SelectValue placeholder="فلتر حسب القسم" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">جميع الأقسام</SelectItem>
-                  <SelectItem value="it">قسم البرمجيات</SelectItem>
-                  <SelectItem value="hr">الموارد البشرية</SelectItem>
-                  <SelectItem value="sales">المبيعات</SelectItem>
-                  <SelectItem value="marketing">التسويق</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </CardContent>
-        </Card>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {reports.map((report) => (
@@ -117,6 +88,7 @@ export default function Reports() {
                       </p>
                     </div>
                   </div>
+
                   <Badge
                     variant={
                       report.tasks && report.tasks.length > 0

@@ -10,7 +10,7 @@ import {
   Bell,
   FolderKanban,
 } from "lucide-react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import NotificationProvider from "@/page/staff-reports/Notifaction";
 
 const Dashboard = lazy(() => import("@/page/beneficiary-system/Dashbord"));
@@ -42,30 +42,6 @@ export const HandleRoutes = () => {
 
   if (UserInfo === "Hussein Abdulkareem") {
     return [
-      {
-        path: "/dashboard",
-        component: Dashboard,
-        icon: BarChart,
-        name: " الجهات المستفيدة",
-      },
-      {
-        path: "/ministrys",
-        component: Ministrys,
-        icon: Building2,
-        name: "الوزارات",
-      },
-      {
-        path: "/entities",
-        component: Entities,
-        icon: Layers,
-        name: "التشكيلات",
-      },
-
-      {
-        type: "header",
-        name: "التقارير اليومية",
-      },
-
       {
         path: "/",
         component: ReportsDashboard,
@@ -104,14 +80,9 @@ export const HandleRoutes = () => {
 
       {
         type: "header",
-        name: " مستخدمين النظام",
+        name: "الجهات  المستفيدة",
       },
-      { path: "/users", component: Users, icon: UsersIcon, name: "المستخدمين" },
-    ];
-  }
 
-  if (userType === "Super Admin") {
-    return [
       {
         path: "/dashboard",
         component: Dashboard,
@@ -133,9 +104,14 @@ export const HandleRoutes = () => {
 
       {
         type: "header",
-        name: "التقارير اليومية",
+        name: " مستخدمين النظام",
       },
+      { path: "/users", component: Users, icon: UsersIcon, name: "المستخدمين" },
+    ];
+  }
 
+  if (userType === "Super Admin") {
+    return [
       {
         path: "/",
         component: ReportsDashboard,
@@ -143,6 +119,19 @@ export const HandleRoutes = () => {
         name: "احصائيات التقارير",
       },
 
+      // {
+      //   path: "/reports",
+      //   component: Reports,
+      //   icon: FileText,
+      //   name: "التقرير اليومي",
+      // },
+
+      // {
+      //   path: "/create-report",
+      //   component: CreateReport,
+      //   icon: FilePlus,
+      //   name: "انشاء تقرير",
+      // },
       {
         path: "/reports-sections",
         component: ReportsSections,
@@ -152,7 +141,7 @@ export const HandleRoutes = () => {
 
       {
         path: "/notifaction",
-        component: Portfolio,
+        component: NotificationProvider,
         icon: Bell,
         name: "الاشعارات",
       },
@@ -161,9 +150,38 @@ export const HandleRoutes = () => {
 
       {
         type: "header",
+        name: "الجهات  المستفيدة",
+      },
+
+      {
+        path: "/dashboard",
+        component: Dashboard,
+        icon: BarChart,
+        name: " الجهات المستفيدة",
+      },
+      {
+        path: "/ministrys",
+        component: Ministrys,
+        icon: Building2,
+        name: "الوزارات",
+      },
+      {
+        path: "/entities",
+        component: Entities,
+        icon: Layers,
+        name: "التشكيلات",
+      },
+
+      {
+        type: "header",
         name: " مستخدمين النظام",
       },
-      { path: "/users", component: Users, icon: UsersIcon, name: "المستخدمين" },
+      {
+        path: "/users",
+        component: Users,
+        icon: UsersIcon,
+        name: "المستخدمين",
+      },
     ];
   }
 

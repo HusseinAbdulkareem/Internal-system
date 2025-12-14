@@ -14,6 +14,7 @@ import {
 import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
+import toast from "react-hot-toast";
 
 export default function DeleteReport({ data, refetch }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,11 +24,24 @@ export default function DeleteReport({ data, refetch }) {
   const handleDelete = async () => {
     setIsDeleting(true);
     try {
-      await axios.delete(`daily-reports/${data.id}`);
+      const response = await axios.delete(`daily-reports/${data.id}`);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
+      }
+      toast("تم حذف التقرير");
       refetch();
       setIsOpen(false);
-    } catch (error) {
-      console.error("Error deleting report:", error);
+    } catch {
+      toast("حدث خطأ أثناء حذف المستخدم");
+    } finally {
+      setIsDeleting(false);
     }
   };
 

@@ -14,7 +14,6 @@ import { Label } from "@/components/ui/label";
 import { Pencil } from "lucide-react";
 import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
-import { handlePutStatus } from "../../../api/apiStatus";
 import toast from "react-hot-toast";
 
 export default function UpdateReportsSections({ data, refetch }) {
@@ -30,16 +29,24 @@ export default function UpdateReportsSections({ data, refetch }) {
     setIsLoading(true);
     try {
       const response = await axios.put(`departments/${data.id}`, formData);
-      const ok = handlePutStatus(response, refetch);
-      if (ok) {
-        setOpen(false);
+
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handlePutStatus(error.response, refetch);
-      } else {
-        toast.error("حدث خطأ أثناء العملية");
-      }
+
+      toast("تم تعديل القسم");
+      setOpen(false);
+      refetch();
+    } catch {
+      toast("حدث خطأ أثناء العملية");
     } finally {
       setIsLoading(false);
     }

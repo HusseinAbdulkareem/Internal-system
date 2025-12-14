@@ -26,6 +26,16 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Check if username contains Arabic characters
+    const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(
+      username
+    );
+
+    if (hasArabic) {
+      toast("اسم المستخدم لا يمكن أن يحتوي على أحرف عربية");
+      return;
+    }
+
     setIsLoading(true);
     try {
       const response = await axios.post("/auth/login", {
@@ -34,11 +44,11 @@ export default function Login() {
       });
 
       if (username.trim() === "" || password.trim() === "") {
-        toast.error("يرجى ملء جميع الحقول");
+        toast("يرجى ملء جميع الحقول");
       } else if (response.status === 200 || response.status === 201) {
         setToken(response.data?.data?.accessToken);
         setUserToken(response.data?.data);
-        toast.success("تم تسجيل الدخول بنجاح ", { duration: 700 });
+        toast("تم تسجيل الدخول بنجاح ", { duration: 700 });
 
         const userRole = response.data?.data?.userRole?.role?.name;
         if (userRole === "Super Admin") {
@@ -47,19 +57,19 @@ export default function Login() {
           navigate("/");
         }
       } else if (response.status === 400 || response.status === 401) {
-        toast.error(" اسم المستخدم أو كلمة المرور غير صحيحة ");
+        toast(" اسم المستخدم أو كلمة المرور غير صحيحة ");
       } else if (response.status === 403) {
-        toast.error("ليس لديك إذن بالوصول ");
+        toast("ليس لديك إذن بالوصول ");
       } else if (response.status === 404) {
-        toast.error("المورد غير موجود ");
+        toast("المورد غير موجود ");
       } else if (response.status === 500) {
-        toast.error("حدث خطأ في الخادم ");
+        toast("حدث خطأ في الخادم ");
       } else {
         toast.warning("حدث خطأ غير متوقع");
       }
     } catch (error) {
-      console.error("Login failed:", error);
-      toast.error("فشل تسجيل الدخول، يرجى التحقق من البيانات");
+      console("Login failed:", error);
+      toast("فشل تسجيل الدخول، يرجى التحقق من البيانات");
     } finally {
       setIsLoading(false);
     }

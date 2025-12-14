@@ -23,7 +23,7 @@ import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import AddEntities from "@/components/Beneficiary-System/table-entities/AddEntities";
 import UpdateEntities from "@/components/Beneficiary-System/table-entities/UpdateEntities";
-import DeleteEntities from "@/components/Beneficiary-System/table-users/DeleteUsers";
+import DeleteEntities from "@/components/Beneficiary-System/table-entities/DeleteEntities";
 import { useState } from "react";
 import Error from "@/components/ui/Error";
 

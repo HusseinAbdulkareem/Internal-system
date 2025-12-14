@@ -12,7 +12,6 @@ import { Label } from "@/components/ui/label";
 import { Pencil, Loader2 } from "lucide-react";
 import { useAxios } from "@/hooks/useAxios";
 import { useState } from "react";
-import { handlePutStatus } from "../../../api/apiStatus";
 import toast from "react-hot-toast";
 
 export default function UpdateMinistrys({ data, refetch }) {
@@ -35,17 +34,24 @@ export default function UpdateMinistrys({ data, refetch }) {
         `contacts/ministries/${data.id}`,
         formData
       );
-      const ok = handlePutStatus(response, refetch);
-      if (ok) {
-        refetch();
-        setOpen(false);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handlePutStatus(error.response);
-      } else {
-        toast.error("حدث خطأ أثناء العملية");
-      }
+
+      toast("تم تعديل  الوزارة");
+
+      refetch();
+      setOpen(false);
+    } catch {
+      toast("حدث خطأ أثناء العملية");
     } finally {
       setIsLoading(false);
     }

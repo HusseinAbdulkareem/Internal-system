@@ -11,7 +11,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { handleDeleteStatus } from "../../../api/apiStatus";
 import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
@@ -26,17 +25,22 @@ export default function DeleteReportsSections({ data, refetch }) {
     setIsDeleting(true);
     try {
       const response = await axios.delete(`departments/${data.id}`);
-      const ok = handleDeleteStatus(response, refetch);
-      if (ok) {
-        setIsOpen(false);
-        refetch();
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handleDeleteStatus(error.response, refetch);
-      } else {
-        toast.error("حدث خطأ أثناء الحذف");
-      }
+      toast("تم الحذف بنجاح ");
+      setIsOpen(false);
+      refetch();
+    } catch {
+      toast("حدث خطأ أثناء الحذف");
     } finally {
       setIsDeleting(false);
     }

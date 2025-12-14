@@ -15,28 +15,35 @@ import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
 import toast from "react-hot-toast";
-import { handleDeleteStatus } from "../../../api/apiStatus";
 export default function DeleteEntities({ data, refetch }) {
+  console.log(data);
   const [isOpen, setIsOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const axios = useAxios();
 
   const handleDelete = async () => {
     setIsDeleting(true);
-    try {
-      const responsre = await axios.delete(`/entities/${data.id}`);
 
-      const Ok = handleDeleteStatus(responsre, refetch);
-      if (Ok) {
-        refetch();
-        setIsOpen(false);
+    try {
+      const response = await axios.delete(`contacts/entities/${data.id}`);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handleDeleteStatus(error.response);
-      } else {
-        toast("حدث خطأ أثناء الحذف ");
-      }
+
+      toast("تم حذف التشكيل");
+
+      refetch();
+      setIsOpen(false);
+    } catch {
+      toast("حدث خطأ أثناء حذف التشكيل");
     } finally {
       setIsDeleting(false);
     }
@@ -45,7 +52,6 @@ export default function DeleteEntities({ data, refetch }) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen} dir="rtl">
       <DialogTrigger asChild>
-        عدل
         <Button
           variant="ghost"
           className="flex items-center text-red-600 gap-1 w-full justify-start"

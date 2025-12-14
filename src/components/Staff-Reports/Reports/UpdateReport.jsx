@@ -20,6 +20,7 @@ import toast from "react-hot-toast";
 export default function UpdateReport({ data, refetch }) {
   const axios = useAxios();
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     suggestions: data?.suggestions || "",
     complaints: data?.complaints || "",
@@ -39,6 +40,7 @@ export default function UpdateReport({ data, refetch }) {
   };
 
   const handleSubmit = async (e) => {
+    setLoading(true);
     e.preventDefault();
 
     const updateData = {
@@ -60,8 +62,16 @@ export default function UpdateReport({ data, refetch }) {
     };
 
     try {
-      await axios.put(`daily-reports/${data.id}`, updateData);
-      toast.success("تم تحديث التقرير بنجاح");
+      const response = await axios.put(`daily-reports/${data.id}`, updateData);
+
+      if (response.status >= 400) {
+        toast(
+          response.data?.error?.message || "حدث خطأ أثناء تحديث التقرير"
+        );
+        return;
+      }
+
+      toast("تم تحديث التقرير بنجاح");
       refetch();
       setOpen(false);
     } catch (error) {
@@ -70,6 +80,8 @@ export default function UpdateReport({ data, refetch }) {
           error.response?.data?.message ||
           "حدث خطأ أثناء تحديث التقرير"
       );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -87,7 +99,7 @@ export default function UpdateReport({ data, refetch }) {
         <DialogHeader>
           <DialogTitle>تعديل التقرير اليومي</DialogTitle>
           <DialogDescription>
-            قم بتعديل بيانات التقرير اليومي للموظف {data?.user?.fullName}
+            التقرير اليومي للموظف {data?.user?.fullName}
           </DialogDescription>
         </DialogHeader>
 
@@ -213,11 +225,11 @@ export default function UpdateReport({ data, refetch }) {
         </div>
 
         <DialogFooter className="gap-2 mt-3">
-          <Button type="submit" onClick={handleSubmit}>
-            حفظ التغييرات
+          <Button type="submit" onClick={handleSubmit} disabled={loading}>
+            {loading ? "جاري الحفظ..." : "حفظ التغييرات"}
           </Button>
           <DialogClose asChild>
-            <Button variant="outline" type="button">
+            <Button variant="outline" type="button" disabled={loading}>
               إلغاء
             </Button>
           </DialogClose>

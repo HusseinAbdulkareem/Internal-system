@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import toast from "react-hot-toast";
 export default function UpdataUsers({ data, refetch }) {
   const axios = useAxios();
   const [open, setOpen] = useState(false);
@@ -49,15 +50,22 @@ export default function UpdataUsers({ data, refetch }) {
         jobTitle,
         gender,
       });
-      if (response.status === 200) {
-        refetch();
-        setOpen(false);
-      } else {
-        alert("فشل تحديث المستخدم!");
+
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      console.error("Error updating user:", error);
-      alert("حدث خطأ أثناء تحديث المستخدم!");
+
+      refetch();
+      setOpen(false);
+    } catch {
+      toast("حدث خطأ أثناء تحديث المستخدم!");
     } finally {
       setLoading(false);
     }

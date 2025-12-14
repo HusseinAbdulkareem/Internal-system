@@ -1,5 +1,4 @@
 import React from "react";
-import { handleDeleteStatus } from "../../../api/apiStatus";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,17 +24,23 @@ export default function DeleteMinistrys({ refetch, data }) {
     setIsDeleting(true);
     try {
       const response = await axios.delete(`/contacts/ministries/${data.id}`);
-      const ok = handleDeleteStatus(response, refetch);
-      if (ok) {
-        refetch();
-        setIsOpen(false);
+
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handleDeleteStatus(error.response);
-      } else {
-        toast("حدث خطأ أثناء العملية");
-      }
+      toast("تم حذف الوزارة");
+      refetch();
+      setIsOpen(false);
+    } catch {
+      toast("حدث خطأ أثناء الحذف");
     } finally {
       setIsDeleting(false);
     }

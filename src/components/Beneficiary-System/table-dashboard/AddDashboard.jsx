@@ -20,7 +20,6 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useAxios } from "@/hooks/useAxios";
-import { handlePostStatus } from "../../../api/apiStatus";
 import toast from "react-hot-toast";
 
 export default function AddDashboard({ refetch, ministries, entities }) {
@@ -85,23 +84,26 @@ export default function AddDashboard({ refetch, ministries, entities }) {
 
     try {
       const response = await axios.post("contacts/beneficiary-contacts", form);
-      const ok = handlePostStatus(response, refetch);
-      if (ok) {
-        setOpen(false);
-        setForm(initialFormState);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
 
+      toast("تم اضافة جهة جديد");
+      setOpen(false);
+      setForm(initialFormState);
       setIsLoading(false);
       refetch();
-      setOpen(false);
-
-      setForm(initialFormState);
-    } catch (err) {
-      if (err.response) {
-        handlePostStatus(err.response);
-      } else {
-        alert("حدث خطأ أثناء الإرسال ❌", err);
-      }
+    } catch {
+      toast("حدث خطأ أثناء اضافة جهة");
+    } finally {
       setIsLoading(false);
     }
   };

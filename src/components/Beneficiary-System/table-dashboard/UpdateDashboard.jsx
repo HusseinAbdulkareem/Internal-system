@@ -24,7 +24,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Entitie } from "@/api/route";
 import { Loader2, Pencil } from "lucide-react";
 import toast from "react-hot-toast";
-import { handlePutStatus } from "../../../api/apiStatus";
 
 export default function UpdateDashboard({ refetch, data }) {
   const [open, setOpen] = useState(false);
@@ -57,17 +56,25 @@ export default function UpdateDashboard({ refetch, data }) {
         `contacts/beneficiary-contacts/${data?.id}`,
         payload
       );
-      const ok = handlePutStatus(response, refetch);
-      if (ok) {
-        setOpen(false);
+
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
+
+      setOpen(false);
       setIsLoading(false);
-    } catch (error) {
-      if (error.response) {
-        handlePutStatus(error.response);
-      } else {
-        toast.error("حدث خطأ أثناء العملية");
-      }
+      refetch();
+    } catch {
+      toast("حدث خطأ أثناء تعديل الجهة");
+    } finally {
       setIsLoading(false);
     }
   };

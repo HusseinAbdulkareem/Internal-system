@@ -24,7 +24,6 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAxios } from "@/hooks/useAxios";
-import { handlePostStatus } from "../../../api/apiStatus";
 
 export default function AddEntities({ refetch }) {
   const [open, setOpen] = useState(false);
@@ -96,25 +95,30 @@ export default function AddEntities({ refetch }) {
     setIsLoading(true);
     try {
       const response = await axios.post("contacts/entities", formData);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
+      }
 
-      const ok = handlePostStatus(response, refetch);
-      if (ok) {
-        refetch();
-        setOpen(false);
-        setFormData({
-          name: "",
-          ministryId: "",
-          phone: "",
-          email: "",
-          address: "",
-        });
-      }
-    } catch (error) {
-      if (error.response) {
-        handlePostStatus(error.response);
-      } else {
-        toast.error("حدث خطأ أثناء العملية");
-      }
+      toast("تم اضافة تشكيل");
+      refetch();
+      setOpen(false);
+      setFormData({
+        name: "",
+        ministryId: "",
+        phone: "",
+        email: "",
+        address: "",
+      });
+    } catch {
+      toast("حدث خطأ أثناء اضافة تشكيل");
     } finally {
       setIsLoading(false);
     }

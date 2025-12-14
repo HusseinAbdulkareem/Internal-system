@@ -10,13 +10,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Plus, Trash2, Calendar, Clock } from "lucide-react";
+import { Plus, Trash2, Calendar } from "lucide-react";
 import { useAxios } from "@/hooks/useAxios";
 import { Departments } from "@/api/route";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
-import { translateErrorMessage } from "@/api/apiStatus";
+
 export default function CreateReport() {
   const queryConfig = Departments();
   const { data, isLoading, isError } = useQuery(queryConfig);
@@ -39,8 +39,8 @@ export default function CreateReport() {
       {
         taskName: "",
         description: "",
-        startTime: "08:00",
-        endTime: "15:00",
+        startTime: "",
+        endTime: "",
         notes: "",
         actionTaken: "",
       },
@@ -67,11 +67,20 @@ export default function CreateReport() {
 
   const createReportMutation = useMutation({
     mutationFn: async (reportData) => {
-      await axios.post("daily-reports", reportData);
+      const response = await axios.post("daily-reports", reportData);
+
+      if (response.status >= 400) {
+        const errorMsg =
+          response.data?.error?.message || "حدث خطأ أثناء إنشاء التقرير";
+        throw new Error(errorMsg);
+      }
+
+      return response.data;
     },
 
     onSuccess: () => {
-      toast.success("تم إنشاء التقرير اليومي بنجاح");
+      toast("تم إنشاء التقرير اليومي بنجاح");
+
       setFormData({
         date: getTodayDate(),
         departmentId: "",
@@ -79,8 +88,8 @@ export default function CreateReport() {
           {
             taskName: "",
             description: "",
-            startTime: "08:00",
-            endTime: "15:00",
+            startTime: "",
+            endTime: "",
             notes: "",
             actionTaken: "",
           },
@@ -92,12 +101,12 @@ export default function CreateReport() {
       });
     },
     onError: (error) => {
-      const backendMsg =
+      const errorMsg =
+        error.message ||
         error.response?.data?.error?.message ||
         error.response?.data?.message ||
         "حدث خطأ أثناء إنشاء التقرير";
-      const errorMsg = translateErrorMessage(backendMsg);
-      toast.error(errorMsg);
+      toast(errorMsg);
     },
   });
 
@@ -125,8 +134,8 @@ export default function CreateReport() {
         {
           taskName: "",
           description: "",
-          startTime: "08:00",
-          endTime: "15:00",
+          startTime: "",
+          endTime: "",
           notes: "",
           actionTaken: "",
         },
@@ -143,46 +152,8 @@ export default function CreateReport() {
     }
   };
 
-  const validateFormData = () => {
-    if (!formData.departmentId || formData.departmentId === "") {
-      toast.error("يرجى اختيار القسم");
-      return false;
-    }
-
-    const hasValidTask = formData.tasks.some(
-      (task) => task.taskName.trim() !== "" && task.description.trim() !== ""
-    );
-
-    if (!hasValidTask) {
-      toast.error("يرجى إضافة مهمة واحدة على الأقل بالاسم والوصف");
-      return false;
-    }
-
-    for (let i = 0; i < formData.tasks.length; i++) {
-      const task = formData.tasks[i];
-
-      if (task.taskName.trim() !== "" && task.description.trim() !== "") {
-        if (!task.startTime || task.startTime === "") {
-          toast.error(`يرجى إضافة وقت البداية للمهمة ${i + 1}`);
-          return false;
-        }
-
-        if (!task.endTime || task.endTime === "") {
-          toast.error(`يرجى إضافة وقت النهاية للمهمة ${i + 1}`);
-          return false;
-        }
-      }
-    }
-
-    return true;
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!validateFormData()) {
-      return;
-    }
 
     const reportData = {
       date: formData.date,
@@ -214,8 +185,8 @@ export default function CreateReport() {
         {
           taskName: "",
           description: "",
-          startTime: "08:00",
-          endTime: "15:00",
+          startTime: "",
+          endTime: "",
           notes: "",
           actionTaken: "",
         },
@@ -228,7 +199,7 @@ export default function CreateReport() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 sm:p-6 ">
+    <div className="min-h-screen p-4 sm:p-6 ">
       <div className="max-w-7xl mx-auto rounded-xl">
         <Card>
           <CardHeader>
@@ -308,7 +279,7 @@ export default function CreateReport() {
                   </div>
 
                   {formData.tasks.map((task, index) => (
-                    <Card key={index} className="bg-muted/50">
+                    <Card key={index}>
                       <CardContent className="p-4 space-y-3">
                         <div className="flex items-center justify-between">
                           <Label className="font-semibold">

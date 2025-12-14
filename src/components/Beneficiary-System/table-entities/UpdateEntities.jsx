@@ -23,7 +23,6 @@ import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
 import { Loader2, Pencil } from "lucide-react";
 import toast from "react-hot-toast";
-import { handlePutStatus } from "../../../api/apiStatus";
 
 export default function UpdateEntities({ data, refetch }) {
   const [open, setOpen] = useState(false);
@@ -73,17 +72,24 @@ export default function UpdateEntities({ data, refetch }) {
         `/contacts/entities/${data._id || data.id}`,
         payload
       );
-      const ok = handlePutStatus(response, refetch);
-      if (ok) {
-        refetch();
-        setOpen(false);
+      if (
+        response.status === 400 ||
+        response.status === 401 ||
+        response.status === 409 ||
+        response.status === 403 ||
+        response.status === 404 ||
+        response.status === 500
+      ) {
+        toast(response.data?.error?.message);
+        return;
       }
-    } catch (error) {
-      if (error.response) {
-        handlePutStatus(error.response);
-      } else {
-        toast("حدث خطأ أثناء العملية");
-      }
+
+      toast("تم تعديل التشكيل");
+
+      refetch();
+      setOpen(false);
+    } catch {
+      toast("حدث خطأ أثناء تعديل التشكيل");
     } finally {
       setIsLoading(false);
     }
