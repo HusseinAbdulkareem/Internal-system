@@ -2,25 +2,15 @@ import { useContext, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   CheckCircle2,
   XCircle,
   Calendar,
   User,
   Briefcase,
-  Search,
-  Filter,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { GetAllDailyReports } from "@/api/route";
 import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";

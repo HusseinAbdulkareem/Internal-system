@@ -25,9 +25,12 @@ import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import { Link } from "react-router-dom";
 import Error from "@/components/ui/Error";
+import { useContext } from "react";
+import { Context } from "@/hooks/Context";
 
 export default function Users() {
   const configQuery = GetAllUsers();
+  const { userType, UserInfo } = useContext(Context);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
 
   if (isLoading) {
@@ -74,9 +77,6 @@ export default function Users() {
                   رقم الهاتف
                 </TableHead>
 
-                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[180px]">
-                  البريد الإلكتروني
-                </TableHead>
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[100px]">
                   الدور
                 </TableHead>
@@ -121,9 +121,6 @@ export default function Users() {
                     </TableCell>
 
                     <TableCell className="text-center">
-                      <span className="font-medium">{user.email}</span>
-                    </TableCell>
-                    <TableCell className="text-center">
                       <span className="font-medium">
                         {user.userRoles && user.userRoles.length > 0
                           ? user.userRoles.map((r) => r.role?.name).join(", ")
@@ -155,15 +152,19 @@ export default function Users() {
                         >
                           <DropdownMenuLabel>الإجراءات</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem asChild>
-                            <Link
-                              to={`/portfolio/${user.id}`}
-                              className="flex items-center w-full px-2 py-1 gap-2 text-sm hover:bg-secondary/50 rounded-md"
-                            >
-                              <PersonStanding className="ml-1 h-4 w-4" />
-                              عرض الملف الشخصي
-                            </Link>
-                          </DropdownMenuItem>
+
+                          {userType === "Super Admin" ||
+                            (UserInfo === "Hussein Abdulkareem" && (
+                              <DropdownMenuItem asChild>
+                                <Link
+                                  to={`/portfolio/${user.id}`}
+                                  className="flex items-center w-full px-2 py-1 gap-2 text-sm hover:bg-secondary/50 rounded-md"
+                                >
+                                  <PersonStanding className="ml-1 h-4 w-4" />
+                                  عرض الملف الشخصي
+                                </Link>
+                              </DropdownMenuItem>
+                            ))}
                           <DropdownMenuItem asChild>
                             <UpdataUsers data={user} refetch={refetch} />
                           </DropdownMenuItem>

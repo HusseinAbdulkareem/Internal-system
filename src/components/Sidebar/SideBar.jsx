@@ -4,15 +4,18 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Moon, Sun, Bell, Settings, Search } from "lucide-react";
+import { Moon, Sun, Bell, Settings } from "lucide-react";
 import { useTheme } from "@/components/Sidebar/theme-provider.jsx";
 import { Button } from "@/components/ui/button";
 
-import Notifications from "./Notifications";
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { Context } from "@/hooks/Context";
+import NotificationTopBar from "../Notifcaions/NotificationTopBar";
 
 export default function SideBar({ children }) {
   const { theme, setTheme } = useTheme();
+  const { id } = useContext(Context);
 
   return (
     <SidebarProvider>
@@ -21,7 +24,9 @@ export default function SideBar({ children }) {
           {/* زر القائمة للموبايل */}
           <div className="flex items-center gap-2">
             {/* <SidebarTrigger className="lg:hidden hover:bg-muted transition-colors" /> */}
-            <h2 className="text-base font-bold lg:hidden">نظام الإدارة</h2>
+            <Link to="/" className="text-base font-bold lg:hidden">
+              نظام الإدارة
+            </Link>
           </div>
 
           {/* الأزرار على اليمين */}
@@ -53,10 +58,10 @@ export default function SideBar({ children }) {
             </div>
 
             {/* notification */}
-            <Notifications />
+            <NotificationTopBar />
 
-            {/*  users */}
-            <Link to="/users" className="hidden sm:block">
+            {/*  portfolio */}
+            <Link to={`/portfolio/${id}`} className="hidden sm:block">
               <Button
                 variant="ghost"
                 size="icon"

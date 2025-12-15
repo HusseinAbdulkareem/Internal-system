@@ -18,7 +18,7 @@ createRoot(document.getElementById("root")).render(
             position="top-center"
             reverseOrder={false}
             toastOptions={{
-              duration: 1500,
+              duration: 1750,
             }}
           />
         </BrowserRouter>

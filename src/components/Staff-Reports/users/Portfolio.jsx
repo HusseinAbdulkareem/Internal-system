@@ -101,15 +101,7 @@ function Portfolio() {
                   <p className="font-medium">{userData.phone}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-gray-500" />
-                <div>
-                  <p className="text-sm text-gray-500">العنوان</p>
-                  <p className="font-medium">
-                    {userData.address || "العنوان غير متوفر"}
-                  </p>
-                </div>
-              </div>
+
               <div className="flex items-center gap-3">
                 <User className="w-5 h-5 text-gray-500" />
                 <div>
@@ -152,21 +144,23 @@ function Portfolio() {
                   <p className="font-medium">{userData.graduation}</p>
                 </div>
               </div>
+
+              <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-gray-500" />
+                <div>
+                  <p className="text-sm text-gray-500">العنوان</p>
+                  <p className="font-medium">
+                    {userData.address || "العنوان غير متوفر"}
+                  </p>
+                </div>
+              </div>
+
               <div className="flex items-center gap-3">
                 <Calendar className="w-5 h-5 text-gray-500" />
                 <div>
                   <p className="text-sm text-gray-500">تاريخ الإنشاء</p>
                   <p className="font-medium">
                     {formatDate(userData.createdAt)}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <Calendar className="w-5 h-5 text-gray-500" />
-                <div>
-                  <p className="text-sm text-gray-500">آخر تحديث</p>
-                  <p className="font-medium">
-                    {formatDate(userData.updatedAt)}
                   </p>
                 </div>
               </div>
@@ -189,7 +183,6 @@ function Portfolio() {
                 <div key={userRole.id} className="p-4 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-bold text-lg">{userRole.role?.name}</h3>
-                    <Badge className="">{userRole.role?.id}</Badge>
                   </div>
                   <p className="text-sm text-gray-600">
                     {userRole.role?.description}
@@ -214,7 +207,6 @@ function Portfolio() {
                     <h3 className="font-bold text-lg ">
                       {userDept.department?.name}
                     </h3>
-                    <Badge className="">{userDept.department?.id}</Badge>
                   </div>
                   <p className="text-sm text-gray-600">
                     {userDept.department?.description}

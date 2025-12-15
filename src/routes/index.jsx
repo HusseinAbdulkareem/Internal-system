@@ -146,8 +146,6 @@ export const HandleRoutes = () => {
         name: "الاشعارات",
       },
 
-      { path: "/portfolio/:userId", component: Portfolio },
-
       {
         type: "header",
         name: "الجهات  المستفيدة",
@@ -182,6 +180,67 @@ export const HandleRoutes = () => {
         icon: UsersIcon,
         name: "المستخدمين",
       },
+
+      { path: "/portfolio/:userId", component: Portfolio },
+    ];
+  }
+
+  if (userType === "Employee") {
+    return [
+      {
+        path: "/report",
+        component: Reports,
+        icon: FilePlus,
+        name: "   التقارير اليومية",
+      },
+      {
+        path: "/create-report",
+        component: CreateReport,
+        icon: FilePlus,
+        name: "  انشاء تقرير",
+      },
+
+      {
+        path: "/notifaction",
+        component: NotificationProvider,
+        icon: Bell,
+        name: "الاشعارات",
+      },
+
+      {
+        type: "header",
+        name: " الجهات المستفيدة ",
+      },
+
+      {
+        path: "/",
+        component: Dashboard,
+        icon: FilePlus,
+        name: " الجهات المستفيدة",
+      },
+
+      {
+        path: "/formations",
+        component: Entities,
+        icon: FilePlus,
+        name: "  التشكيلات",
+      },
+
+      {
+        path: "/ministries",
+        component: Ministrys,
+        icon: FilePlus,
+        name: "  الوزارات",
+      },
+
+      {
+        path: "/users",
+        component: Users,
+        icon: UsersIcon,
+        name: "المستخدمين",
+      },
+
+      { path: "/portfolio/:userId", component: Portfolio },
     ];
   }
 
@@ -230,53 +289,6 @@ export const HandleRoutes = () => {
         icon: UsersIcon,
         name: "المستخدمين",
       },
-    ];
-  }
-
-  if (userType === "Employee") {
-    return [
-      {
-        path: "/",
-        component: Dashboard,
-        icon: FilePlus,
-        name: " الجهات المستفيدة",
-      },
-
-      {
-        path: "/formations",
-        component: Entities,
-        icon: FilePlus,
-        name: "  التشكيلات",
-      },
-
-      {
-        path: "/ministries",
-        component: Ministrys,
-        icon: FilePlus,
-        name: "  الوزارات",
-      },
-
-      {
-        path: "/report",
-        component: Reports,
-        icon: FilePlus,
-        name: "   التقارير اليومية",
-      },
-      {
-        path: "/create-report",
-        component: CreateReport,
-        icon: FilePlus,
-        name: "  انشاء تقرير",
-      },
-
-      {
-        path: "/users",
-        component: Users,
-        icon: UsersIcon,
-        name: "المستخدمين",
-      },
-
-      { path: "/portfolio/:userId", component: Portfolio },
     ];
   }
 };

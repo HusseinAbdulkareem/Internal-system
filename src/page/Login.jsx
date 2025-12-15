@@ -54,7 +54,7 @@ export default function Login() {
         if (userRole === "Super Admin") {
           navigate("/reports-dashboard");
         } else {
-          navigate("/");
+          navigate("/create-report");
         }
       } else if (response.status === 400 || response.status === 401) {
         toast(" اسم المستخدم أو كلمة المرور غير صحيحة ");

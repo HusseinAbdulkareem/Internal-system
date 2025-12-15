@@ -220,3 +220,24 @@ export function Departments() {
     refetchOnWindowFocus: false,
   };
 }
+
+// Fetch all Notifications
+export function Notification() {
+  const axios = useAxios();
+  return {
+    queryKey: ["departments"],
+    queryFn: async () => {
+      try {
+        const response = await axios.get("departments");
+
+        return response.data?.data?.notifications || [];
+      } catch (error) {
+        console.error("Error fetching orders:", error);
+        return [];
+      }
+    },
+    // staleTime: 10 * 60 * 1000,
+    // cacheTime: 15 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  };
+}
