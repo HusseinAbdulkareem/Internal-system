@@ -24,14 +24,15 @@ import LoadingScreen from "@/components/ui/LoadingScreen";
 import AddEntities from "@/components/Beneficiary-System/table-entities/AddEntities";
 import UpdateEntities from "@/components/Beneficiary-System/table-entities/UpdateEntities";
 import DeleteEntities from "@/components/Beneficiary-System/table-entities/DeleteEntities";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Error from "@/components/ui/Error";
+import { Context } from "@/hooks/Context";
 
 export default function Entities() {
   const [searchQuery, setSearchQuery] = useState("");
   const configQuery = Entitie();
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
-
+  const { userType } = useContext(Context);
   const filteredData =
     data && searchQuery.trim()
       ? data.filter(
@@ -156,13 +157,20 @@ export default function Entities() {
                           <DropdownMenuItem asChild>
                             <UpdateEntities data={entity} refetch={refetch} />
                           </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            asChild
-                            className="text-destructive focus:text-destructive"
-                          >
-                            <DeleteEntities data={entity} refetch={refetch} />
-                          </DropdownMenuItem>
+
+                          {userType !== "Employee" && (
+                            <>
+                              <DropdownMenuItem
+                                asChild
+                                className="text-destructive focus:text-destructive"
+                              >
+                                <DeleteEntities
+                                  data={entity}
+                                  refetch={refetch}
+                                />
+                              </DropdownMenuItem>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>

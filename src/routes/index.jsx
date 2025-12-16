@@ -119,19 +119,6 @@ export const HandleRoutes = () => {
         name: "احصائيات التقارير",
       },
 
-      // {
-      //   path: "/reports",
-      //   component: Reports,
-      //   icon: FileText,
-      //   name: "التقرير اليومي",
-      // },
-
-      // {
-      //   path: "/create-report",
-      //   component: CreateReport,
-      //   icon: FilePlus,
-      //   name: "انشاء تقرير",
-      // },
       {
         path: "/reports-sections",
         component: ReportsSections,
@@ -188,16 +175,17 @@ export const HandleRoutes = () => {
   if (userType === "Employee") {
     return [
       {
-        path: "/report",
-        component: Reports,
-        icon: FilePlus,
-        name: "   التقارير اليومية",
-      },
-      {
         path: "/create-report",
         component: CreateReport,
         icon: FilePlus,
         name: "  انشاء تقرير",
+      },
+
+      {
+        path: "/report",
+        component: Reports,
+        icon: FilePlus,
+        name: "   التقارير اليومية",
       },
 
       {
@@ -231,6 +219,11 @@ export const HandleRoutes = () => {
         component: Ministrys,
         icon: FilePlus,
         name: "  الوزارات",
+      },
+
+      {
+        type: "header",
+        name: " مستخدمين النظام",
       },
 
       {
@@ -283,12 +276,12 @@ export const HandleRoutes = () => {
         type: "header",
         name: " مستخدمين النظام",
       },
-      {
-        path: "/users",
-        component: Users,
-        icon: UsersIcon,
-        name: "المستخدمين",
-      },
+      // {
+      //   path: "/users",
+      //   component: Users,
+      //   icon: UsersIcon,
+      //   name: "المستخدمين",
+      // },
     ];
   }
 };

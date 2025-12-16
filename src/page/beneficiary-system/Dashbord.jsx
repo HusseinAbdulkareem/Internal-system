@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import {
   Table,
   TableBody,
@@ -28,12 +28,13 @@ import Notes from "../../components/Beneficiary-System/table-dashboard/Notes";
 import FilterComponent from "@/components/Beneficiary-System/table-dashboard/FilterComponent";
 import { useDashboardFilters } from "@/hooks/useDashboardFilters";
 import Error from "@/components/ui/Error";
+import { Context } from "@/hooks/Context";
 
 export default function Dashboard() {
   const configQuery = Contacts(1, 10000);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
   const allContacts = data?.data || [];
-
+  const { userType } = useContext(Context);
   const { data: entities } = useQuery(Entitie());
   const { data: ministries } = useQuery(Min());
   const limit = 10;
@@ -205,13 +206,17 @@ export default function Dashboard() {
                           <DropdownMenuItem asChild>
                             <UpdateDashboard data={contact} refetch={refetch} />
                           </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            className="text-destructive focus:text-destructive"
-                            asChild
-                          >
-                            <DeleteDashboard refetch={refetch} data={contact} />
-                          </DropdownMenuItem>
+                          {userType !== "Employee" && (
+                            <>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem
+                                className="text-destructive focus:text-destructive"
+                                asChild
+                              >
+                                <DeleteDashboard refetch={refetch} data={contact} />
+                              </DropdownMenuItem>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>

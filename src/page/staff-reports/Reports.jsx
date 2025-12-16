@@ -27,7 +27,7 @@ export default function Reports() {
   const configQuery = GetAllDailyReports({ page, limit });
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
   const pagination = data?.pagination;
-
+  const { UserInfo } = useContext(Context);
   if (isLoading) {
     return (
       <div>
@@ -93,7 +93,7 @@ export default function Reports() {
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-3 h-3 ml-1" /> غير مكتمل
+                        <XCircle className="w-3 h-3 ml-1" /> مجاز
                       </>
                     )}
                   </Badge>
@@ -136,18 +136,34 @@ export default function Reports() {
                 <div className="flex justify-between items-center">
                   <ReportDeatils data={report} />
 
-                  <div className="flex items-center gap-2">
-                    <DeleteReport
-                      className="w-4 h-4 text-blue-600 cursor-pointer mt-4"
-                      data={report}
-                      refetch={refetch}
-                    />
-                    <UpdateReport
-                      className="w-4 h-4 text-red-600 cursor-pointer mt-4"
-                      data={report}
-                      refetch={refetch}
-                    />
-                  </div>
+                  {UserInfo === "Hussein Abdulkareem" && (
+                    <div className="flex items-center gap-2">
+                      <DeleteReport
+                        className="w-4 h-4 text-blue-600 cursor-pointer mt-4"
+                        data={report}
+                        refetch={refetch}
+                      />
+                      <UpdateReport
+                        className="w-4 h-4 text-red-600 cursor-pointer mt-4"
+                        data={report}
+                        refetch={refetch}
+                      />
+                    </div>
+                  )}
+
+                  {/* 
+                  {userType === "Super Admin" ||
+                    (UserInfo === "Hussein Abdulkareem" && (
+                      <DropdownMenuItem asChild>
+                        <Link
+                          to={`/portfolio/${user.id}`}
+                          className="flex items-center w-full px-2 py-1 gap-2 text-sm hover:bg-secondary/50 rounded-md"
+                        >
+                          <PersonStanding className="ml-1 h-4 w-4" />
+                          عرض الملف الشخصي
+                        </Link>
+                      </DropdownMenuItem>
+                    ))} */}
                 </div>
               </CardContent>
             </Card>

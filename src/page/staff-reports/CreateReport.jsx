@@ -488,7 +488,7 @@ export default function CreateReport() {
                   >
                     {createReportMutation.isPending
                       ? "جاري الإنشاء..."
-                      : "إنشاء التقرير"}
+                      : "ارسال التقرير"}
                   </Button>
                 </div>
               </div>

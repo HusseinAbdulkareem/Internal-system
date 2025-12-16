@@ -32,7 +32,6 @@ export default function Users() {
   const configQuery = GetAllUsers();
   const { userType, UserInfo } = useContext(Context);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
-
   if (isLoading) {
     return (
       <div>
@@ -152,7 +151,6 @@ export default function Users() {
                         >
                           <DropdownMenuLabel>الإجراءات</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-
                           {userType === "Super Admin" ||
                             (UserInfo === "Hussein Abdulkareem" && (
                               <DropdownMenuItem asChild>

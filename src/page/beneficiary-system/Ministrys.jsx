@@ -23,14 +23,15 @@ import DeleteMinistrys from "@/components/Beneficiary-System/table-ministrys/Del
 import { Min } from "@/api/route";
 import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useContext } from "react";
 import Error from "@/components/ui/Error";
+import { Context } from "@/hooks/Context";
 
 export default function Miinistrys() {
   const [searchQuery, setSearchQuery] = useState("");
   const configQuery = Min();
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
-
+  const { userType } = useContext(Context);
   const filteredData = useMemo(() => {
     if (!data) return [];
     if (!searchQuery.trim()) return data;
@@ -153,16 +154,20 @@ export default function Miinistrys() {
                               refetch={refetch}
                             />
                           </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            asChild
-                            className="text-destructive focus:text-destructive"
-                          >
-                            <DeleteMinistrys
-                              refetch={refetch}
-                              data={ministry}
-                            />
-                          </DropdownMenuItem>
+                          {userType !== "Employee" && (
+                            <>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem
+                                asChild
+                                className="text-destructive focus:text-destructive"
+                              >
+                                <DeleteMinistrys
+                                  refetch={refetch}
+                                  data={ministry}
+                                />
+                              </DropdownMenuItem>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
