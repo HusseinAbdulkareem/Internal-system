@@ -263,7 +263,7 @@ export default function CreateReport() {
                 </div>
 
                 {/* المهام */}
-                <div className="space-y-4">
+                <div className="space-y-4 ">
                   <div className="flex items-center justify-between">
                     <Label className="text-lg font-semibold">المهام</Label>
                     <Button
@@ -280,7 +280,7 @@ export default function CreateReport() {
 
                   {formData.tasks.map((task, index) => (
                     <Card key={index}>
-                      <CardContent className="p-4 space-y-3">
+                      <CardContent className="p-4 space-y-3 border border-gray-600 rounded-lg ">
                         <div className="flex items-center justify-between">
                           <Label className="font-semibold">
                             المهمة {index + 1}
@@ -404,6 +404,9 @@ export default function CreateReport() {
                     </Card>
                   ))}
                 </div>
+
+                <hr />
+                <hr />
 
                 <div className="space-y-4">
                   <Label className="text-lg font-semibold">
