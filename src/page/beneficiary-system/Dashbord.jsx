@@ -147,7 +147,7 @@ export default function Dashboard() {
                 currentContacts.map((contact, index) => (
                   <TableRow key={contact._id}>
                     <TableCell className="text-center text-sm font-medium text-primary">
-                      {index + 1}
+                      {(page - 1) * limit + index + 1}
                     </TableCell>
                     <TableCell className="text-center text-sm font-medium">
                       {contact.responsiblePerson || "غير متوفر"}
@@ -213,7 +213,10 @@ export default function Dashboard() {
                                 className="text-destructive focus:text-destructive"
                                 asChild
                               >
-                                <DeleteDashboard refetch={refetch} data={contact} />
+                                <DeleteDashboard
+                                  refetch={refetch}
+                                  data={contact}
+                                />
                               </DropdownMenuItem>
                             </>
                           )}
@@ -228,7 +231,7 @@ export default function Dashboard() {
         </div>
 
         {/* pagination */}
-        {pagination > 10 && (
+        {pagination?.totalPages > 1 && (
           <div className="flex items-center justify-center gap-6 py-6 rounded-b-xl border-t">
             <Button
               variant="outline"
@@ -239,7 +242,7 @@ export default function Dashboard() {
               <ChevronRight className="w-4 h-4" />
               <span>السابق</span>
             </Button>
-            <span className="text-base font-semibold px-4 py-2  rounded shadow">
+            <span className="text-base font-semibold px-4 py-2 rounded shadow">
               صفحة {pagination.page} من {pagination.totalPages}
             </span>
             <Button

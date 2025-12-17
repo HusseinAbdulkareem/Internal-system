@@ -146,7 +146,7 @@ export default function GetAllNotification() {
                         </div>
                       </div>
 
-                      {userType === "Super Admin" && (
+                      {(userType === "Super Admin" || userType === "Admin") && (
                         <div className="flex sm:flex-col gap-2 w-full sm:w-auto justify-end sm:justify-start">
                           <DeleteNotifcaion
                             data={notifications}

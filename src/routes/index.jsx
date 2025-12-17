@@ -167,8 +167,68 @@ export const HandleRoutes = () => {
         icon: UsersIcon,
         name: "المستخدمين",
       },
+    ];
+  }
+
+  if (userType === "Admin") {
+    return [
+      {
+        path: "/",
+        component: ReportsDashboard,
+        icon: BarChart,
+        name: "احصائيات التقارير",
+      },
+
+      {
+        path: "/reports-sections",
+        component: ReportsSections,
+        icon: FolderKanban,
+        name: "الاقسام ",
+      },
+
+      {
+        path: "/notifaction",
+        component: NotificationProvider,
+        icon: Bell,
+        name: "الاشعارات",
+      },
 
       { path: "/portfolio/:userId", component: Portfolio },
+
+      {
+        type: "header",
+        name: "الجهات  المستفيدة",
+      },
+
+      {
+        path: "/dashboard",
+        component: Dashboard,
+        icon: BarChart,
+        name: " الجهات المستفيدة",
+      },
+      {
+        path: "/ministrys",
+        component: Ministrys,
+        icon: Building2,
+        name: "الوزارات",
+      },
+      {
+        path: "/entities",
+        component: Entities,
+        icon: Layers,
+        name: "التشكيلات",
+      },
+
+      {
+        type: "header",
+        name: " مستخدمين النظام",
+      },
+      {
+        path: "/users",
+        component: Users,
+        icon: UsersIcon,
+        name: "المستخدمين",
+      },
     ];
   }
 
@@ -234,54 +294,6 @@ export const HandleRoutes = () => {
       },
 
       { path: "/portfolio/:userId", component: Portfolio },
-    ];
-  }
-
-  if (userType === "Admin") {
-    return [
-      {
-        path: "/dashboard",
-        component: Dashboard,
-        icon: BarChart,
-        name: " الجهات المستفيدة",
-      },
-      {
-        path: "/ministrys",
-        component: Ministrys,
-        icon: Building2,
-        name: "الوزارات",
-      },
-      {
-        path: "/entities",
-        component: Entities,
-        icon: Layers,
-        name: "التشكيلات",
-      },
-
-      {
-        type: "header",
-        name: "التقارير اليومية",
-      },
-
-      {
-        path: "/",
-        component: ReportsDashboard,
-        icon: BarChart,
-        name: "احصائيات التقارير",
-      },
-
-      { path: "/portfolio/:userId", component: Portfolio },
-
-      {
-        type: "header",
-        name: " مستخدمين النظام",
-      },
-      // {
-      //   path: "/users",
-      //   component: Users,
-      //   icon: UsersIcon,
-      //   name: "المستخدمين",
-      // },
     ];
   }
 };

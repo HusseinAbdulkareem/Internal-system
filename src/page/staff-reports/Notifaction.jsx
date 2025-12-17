@@ -14,6 +14,7 @@ function Notifaction() {
         {/* Tabs Header */}
         <div className="flex gap-2 mb-6">
           {(userType === "Super Admin" ||
+            userType === "Admin" ||
             UserInfo === "Hussein Abdulkareem") && (
             <>
               <Button
@@ -42,7 +43,9 @@ function Notifaction() {
             </div>
           )}
 
-          {(userType === "Super Admin" || UserInfo === "Hussein Abdulkareem") &&
+          {(userType === "Super Admin" ||
+            userType === "Admin" ||
+            UserInfo === "Hussein Abdulkareem") &&
             activeTab === 1 && (
               <div>
                 <SentNotification />
