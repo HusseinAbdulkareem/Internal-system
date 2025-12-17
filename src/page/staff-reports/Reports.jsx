@@ -136,6 +136,14 @@ export default function Reports() {
                 <div className="flex justify-between items-center">
                   <ReportDeatils data={report} />
 
+                  <div className="flex items-center gap-2">
+                    <UpdateReport
+                      className="w-4 h-4 text-red-600 cursor-pointer mt-4"
+                      data={report}
+                      refetch={refetch}
+                    />
+                  </div>
+
                   {UserInfo === "Hussein Abdulkareem" && (
                     <div className="flex items-center gap-2">
                       <DeleteReport
@@ -151,8 +159,7 @@ export default function Reports() {
                     </div>
                   )}
 
-                  {/* 
-                  {userType === "Super Admin" ||
+                  {/* {userType === "Super Admin" ||
                     (UserInfo === "Hussein Abdulkareem" && (
                       <DropdownMenuItem asChild>
                         <Link
