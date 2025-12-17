@@ -192,17 +192,23 @@ export default function UpdateDashboard({ refetch, data }) {
               }
               value={formData.entityId?.toString()}
               onValueChange={(value) => handleInputChange("entityId", value)}
-              disabled={isLoading}
+              disabled={isLoading || !entities || entities.length === 0}
             >
               <SelectTrigger className="h-11">
-                <SelectValue placeholder="اختر التشكيل" />
+                <SelectValue placeholder={!entities || entities.length === 0 ? "لا توجد خيارات" : "اختر التشكيل"} />
               </SelectTrigger>
               <SelectContent>
-                {entities?.map((entity) => (
-                  <SelectItem key={entity.id} value={entity.id?.toString()}>
-                    {entity.name}
+                {!entities || entities.length === 0 ? (
+                  <SelectItem value="no-options" disabled>
+                    لا توجد خيارات
                   </SelectItem>
-                ))}
+                ) : (
+                  entities.map((entity) => (
+                    <SelectItem key={entity.id} value={entity.id?.toString()}>
+                      {entity.name}
+                    </SelectItem>
+                  ))
+                )}
               </SelectContent>
             </Select>
           </div>

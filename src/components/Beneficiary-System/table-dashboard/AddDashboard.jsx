@@ -264,29 +264,35 @@ const SelectField = ({ label, value, onChange, options, disabled }) => (
   <div className="space-y-2">
     <Label className="text-base font-medium">{label}</Label>
     <Select
-      disabled={disabled}
+      disabled={disabled || !options || options.length === 0}
       value={value ? String(value) : ""}
       onValueChange={(v) => onChange(v)}
     >
       <SelectTrigger className="h-11">
         <SelectValue
-          placeholder="اختر"
+          placeholder={!options || options.length === 0 ? "لا توجد خيارات" : "اختر"}
           // إذا كان هناك قيمة مختارة، اعرض اسمها
           {...(value
             ? {
                 children:
-                  options.find((item) => String(item.id) === String(value))
+                  options?.find((item) => String(item.id) === String(value))
                     ?.label || "اختر",
               }
             : {})}
         />
       </SelectTrigger>
       <SelectContent>
-        {options.map((item) => (
-          <SelectItem key={item.id} value={String(item.id)}>
-            {item.label}
+        {!options || options.length === 0 ? (
+          <SelectItem value="no-options" disabled>
+            لا توجد خيارات
           </SelectItem>
-        ))}
+        ) : (
+          options.map((item) => (
+            <SelectItem key={item.id} value={String(item.id)}>
+              {item.label}
+            </SelectItem>
+          ))
+        )}
       </SelectContent>
     </Select>
   </div>

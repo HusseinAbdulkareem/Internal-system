@@ -160,20 +160,26 @@ export default function AddEntities({ refetch }) {
                 onValueChange={(value) => {
                   setFormData({ ...formData, ministryId: parseInt(value) });
                 }}
-                disabled={isLoading}
+                disabled={isLoading || !ministries || ministries.length === 0}
               >
                 <SelectTrigger className="w-full h-11">
-                  <SelectValue placeholder="اختر الوزارة" />
+                  <SelectValue placeholder={!ministries || ministries.length === 0 ? "لا توجد وزارات" : "اختر الوزارة"} />
                 </SelectTrigger>
                 <SelectContent>
-                  {ministries?.map((ministry) => (
-                    <SelectItem
-                      key={ministry.id}
-                      value={ministry.id.toString()}
-                    >
-                      {ministry.name}
+                  {!ministries || ministries.length === 0 ? (
+                    <SelectItem value="no-options" disabled>
+                      لا توجد وزارات
                     </SelectItem>
-                  ))}
+                  ) : (
+                    ministries.map((ministry) => (
+                      <SelectItem
+                        key={ministry.id}
+                        value={ministry.id.toString()}
+                      >
+                        {ministry.name}
+                      </SelectItem>
+                    ))
+                  )}
                 </SelectContent>
               </Select>
             </div>

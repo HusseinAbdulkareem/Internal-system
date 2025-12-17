@@ -211,7 +211,7 @@ export default function CreateReport() {
             <form onSubmit={handleSubmit}>
               <div className="space-y-6">
                 {/* التاريخ والقسم */}
-                <div className="grid grid-cols-2 items-center gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 items-center gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="date" className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
@@ -264,14 +264,14 @@ export default function CreateReport() {
 
                 {/* المهام */}
                 <div className="space-y-4 ">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <Label className="text-lg font-semibold">المهام</Label>
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
                       onClick={addTask}
-                      className="flex items-center gap-2"
+                      className="flex items-center gap-2 w-full sm:w-auto"
                     >
                       <Plus className="w-4 h-4" />
                       إضافة مهمة
@@ -330,7 +330,7 @@ export default function CreateReport() {
                             />
                           </div>
 
-                          <div className="grid grid-cols-2 gap-3 mt-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                             <div className="space-y-2">
                               <Label className="flex items-center gap-2">
                                 وقت البدء
@@ -366,7 +366,7 @@ export default function CreateReport() {
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="space-y-2">
                               <Label>ملاحظات</Label>
                               <Textarea
@@ -413,7 +413,7 @@ export default function CreateReport() {
                     معلومات إضافية
                   </Label>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* الاقتراحات */}
                     <div className="space-y-2">
                       <Label htmlFor="suggestions">الاقتراحات</Label>
@@ -443,7 +443,7 @@ export default function CreateReport() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* العقبات */}
                     <div className="space-y-2">
                       <Label htmlFor="obstacles">العقبات</Label>
@@ -475,18 +475,19 @@ export default function CreateReport() {
                 </div>
 
                 {/* أزرار الإرسال */}
-                <div className="flex justify-end gap-3 pt-4">
+                <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handleCancel}
                     disabled={createReportMutation.isPending}
+                    className="w-full sm:w-auto"
                   >
                     إلغاء
                   </Button>
                   <Button
                     type="submit"
-                    className="min-w-[120px]"
+                    className="w-full sm:w-auto sm:min-w-[120px]"
                     disabled={createReportMutation.isPending}
                   >
                     {createReportMutation.isPending

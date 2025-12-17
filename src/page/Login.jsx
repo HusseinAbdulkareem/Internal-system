@@ -26,6 +26,13 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // التحقق من الحقول الفارغة
+    if (username.trim() === "" || password.trim() === "") {
+      toast("يرجى ملء جميع الحقول");
+      return;
+    }
+
+    // التحقق من الأحرف العربية
     const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(
       username
     );
@@ -42,32 +49,33 @@ export default function Login() {
         password,
       });
 
-      if (username.trim() === "" || password.trim() === "") {
-        toast("يرجى ملء جميع الحقول");
-      } else if (response.status === 200 || response.status === 201) {
+      if (response.status === 200 || response.status === 201) {
         setToken(response.data?.data?.accessToken);
         setUserToken(response.data?.data);
-        toast("تم تسجيل الدخول بنجاح ", { duration: 700 });
+        toast("تم تسجيل الدخول بنجاح", { duration: 700 });
 
         const userRole = response.data?.data?.userRole?.role?.name;
         if (userRole === "Super Admin") {
           navigate("/reports-dashboard");
-        } else {
+        } else if (userRole === "Employee") {
           navigate("/create-report");
+        } else {
+          // للأدوار الأخرى (Admin, etc.)
+          navigate("/dashboard");
         }
       } else if (response.status === 400 || response.status === 401) {
-        toast(" اسم المستخدم أو كلمة المرور غير صحيحة ");
+        toast("اسم المستخدم أو كلمة المرور غير صحيحة");
       } else if (response.status === 403) {
-        toast("ليس لديك إذن بالوصول ");
+        toast("ليس لديك إذن بالوصول");
       } else if (response.status === 404) {
-        toast("المورد غير موجود ");
+        toast("المورد غير موجود");
       } else if (response.status === 500) {
-        toast("حدث خطأ في الخادم ");
+        toast("حدث خطأ في الخادم");
       } else {
-        toast.warning("حدث خطأ غير متوقع");
+        toast("حدث خطأ غير متوقع");
       }
     } catch (error) {
-      console("Login failed:", error);
+      console.error("Login failed:", error);
       toast("فشل تسجيل الدخول، يرجى التحقق من البيانات");
     } finally {
       setIsLoading(false);
