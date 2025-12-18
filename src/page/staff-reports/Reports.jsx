@@ -26,7 +26,7 @@ export default function Reports() {
   const configQuery = GetAllDailyReports({ page, limit });
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
   const pagination = data?.pagination;
-  const { UserInfo } = useContext(Context);
+  const { UserInfo, userType } = useContext(Context);
   if (isLoading) {
     return (
       <div>
@@ -135,28 +135,21 @@ export default function Reports() {
                 <div className="flex justify-between items-center">
                   <ReportDeatils data={report} />
 
-                  {/* <div className="flex items-center gap-2">
-                    <UpdateReport
-                      className="w-4 h-4 text-red-600 cursor-pointer mt-4"
-                      data={report}
-                      refetch={refetch}
-                    />
-                  </div> */}
-
-                  {UserInfo === "Hussein Abdulkareem" && (
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    {(userType === "Super Admin" || userType === "Admin") && (
                       <DeleteReport
                         className="w-4 h-4 text-blue-600 cursor-pointer mt-4"
                         data={report}
                         refetch={refetch}
                       />
-                      <UpdateReport
-                        className="w-4 h-4 text-red-600 cursor-pointer mt-4"
-                        data={report}
-                        refetch={refetch}
-                      />
-                    </div>
-                  )}
+                    )}
+
+                    <UpdateReport
+                      className="w-4 h-4 text-red-600 cursor-pointer mt-4"
+                      data={report}
+                      refetch={refetch}
+                    />
+                  </div>
 
                   {/* {userType === "Super Admin" ||
                     (UserInfo === "Hussein Abdulkareem" && (

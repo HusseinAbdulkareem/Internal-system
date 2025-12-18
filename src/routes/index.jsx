@@ -110,6 +110,81 @@ export const HandleRoutes = () => {
     ];
   }
 
+  if (UserInfo === "Najla Sadek") {
+    return [
+      {
+        path: "/",
+        component: ReportsDashboard,
+        icon: BarChart,
+        name: "احصائيات التقارير",
+      },
+
+      {
+        path: "/reports",
+        component: Reports,
+        icon: FileText,
+        name: "التقرير اليومي",
+      },
+
+      {
+        path: "/create-report",
+        component: CreateReport,
+        icon: FilePlus,
+        name: "انشاء تقرير",
+      },
+      {
+        path: "/reports-sections",
+        component: ReportsSections,
+        icon: FolderKanban,
+        name: "الاقسام ",
+      },
+
+      {
+        path: "/notifaction",
+        component: NotificationProvider,
+        icon: Bell,
+        name: "الاشعارات",
+      },
+
+      { path: "/portfolio/:userId", component: Portfolio },
+
+      {
+        type: "header",
+        name: "الجهات  المستفيدة",
+      },
+
+      {
+        path: "/dashboard",
+        component: Dashboard,
+        icon: BarChart,
+        name: " الجهات المستفيدة",
+      },
+      {
+        path: "/ministrys",
+        component: Ministrys,
+        icon: Building2,
+        name: "الوزارات",
+      },
+      {
+        path: "/entities",
+        component: Entities,
+        icon: Layers,
+        name: "التشكيلات",
+      },
+
+      {
+        type: "header",
+        name: " مستخدمين النظام",
+      },
+      {
+        path: "/users",
+        component: Users,
+        icon: UsersIcon,
+        name: "المستخدمين",
+      },
+    ];
+  }
+
   if (userType === "Super Admin") {
     return [
       {

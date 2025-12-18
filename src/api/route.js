@@ -71,17 +71,16 @@ export function GetAllRoles() {
 }
 
 // Fetch all ministries with pagination
-export function Min(page = 1, limit = 10, search = "") {
+export function Min(page = 1, limit = 10) {
   const axios = useAxios();
   return {
-    queryKey: ["Ministry", page, limit, search],
+    queryKey: ["Ministry", page, limit],
     queryFn: async () => {
       try {
         const response = await axios.get("contacts/ministries", {
           params: {
             page,
             limit,
-            search,
           },
         });
 

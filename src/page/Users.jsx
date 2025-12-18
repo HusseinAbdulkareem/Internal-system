@@ -40,9 +40,9 @@ export default function Users() {
   const { userType, UserInfo } = useContext(Context);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [searchQuery, setSearchQuery] = useState("");
+  // const [searchQuery, setSearchQuery] = useState("");
 
-  const configQuery = GetAllUsers(currentPage, pageSize, searchQuery);
+  const configQuery = GetAllUsers(currentPage, pageSize);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
 
   const users = data?.data || [];
@@ -67,11 +67,11 @@ export default function Users() {
           <Input
             placeholder="ابحث باسم المستخدم..."
             className="pr-10 h-11"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
+            // value={searchQuery}
+            // onChange={(e) => {
+            //   setSearchQuery(e.target.value);
+            //   setCurrentPage(1);
+            // }}
           />
         </div>
         <div className="w-full sm:w-auto">

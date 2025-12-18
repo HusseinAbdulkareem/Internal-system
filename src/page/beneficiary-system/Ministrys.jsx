@@ -39,9 +39,8 @@ export default function Miinistrys() {
   const { userType } = useContext(Context);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize] = useState(10);
-  const [searchQuery, setSearchQuery] = useState("");
 
-  const configQuery = Min(currentPage, pageSize, searchQuery);
+  const configQuery = Min(currentPage, pageSize);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
 
   const ministries = data?.data || [];
@@ -64,15 +63,7 @@ export default function Miinistrys() {
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div className="relative w-full">
           <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="ابحث باسم الوزارة..."
-            className="pr-10 h-11"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
-          />
+          <Input placeholder="ابحث باسم الوزارة..." className="pr-10 h-11" />
         </div>
 
         <div className="w-full sm:w-auto">
@@ -201,7 +192,9 @@ export default function Miinistrys() {
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
-                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
                   className={
                     currentPage === 1
                       ? "pointer-events-none opacity-50"
@@ -215,7 +208,8 @@ export default function Miinistrys() {
                 if (
                   pageNumber === 1 ||
                   pageNumber === pagination.totalPages ||
-                  (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                  (pageNumber >= currentPage - 1 &&
+                    pageNumber <= currentPage + 1)
                 ) {
                   return (
                     <PaginationItem key={pageNumber}>
