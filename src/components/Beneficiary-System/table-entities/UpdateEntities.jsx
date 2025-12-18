@@ -35,8 +35,9 @@ export default function UpdateEntities({ data, refetch }) {
     address: data.address || "",
   });
 
-  const configQuery = Min();
-  const { data: ministries } = useQuery(configQuery);
+  const configQuery = Min(1, 1000); // Fetch all ministries for dropdown
+  const { data: ministriesData } = useQuery(configQuery);
+  const ministries = ministriesData?.data || [];
   const axios = useAxios();
 
   const validateForm = () => {

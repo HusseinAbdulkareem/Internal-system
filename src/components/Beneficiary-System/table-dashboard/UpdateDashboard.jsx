@@ -29,8 +29,9 @@ export default function UpdateDashboard({ refetch, data }) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const axios = useAxios();
-  const configQuery = Entitie();
-  const { data: entities } = useQuery(configQuery);
+  const configQuery = Entitie(1, 1000); // Fetch all entities for dropdown
+  const { data: entitiesData } = useQuery(configQuery);
+  const entities = entitiesData?.data || [];
   const [formData, setFormData] = useState({
     responsiblePerson: data.responsiblePerson || "",
     phone1: data.phone1 || "",

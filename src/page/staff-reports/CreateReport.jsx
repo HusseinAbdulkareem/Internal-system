@@ -18,8 +18,9 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 
 export default function CreateReport() {
-  const queryConfig = Departments();
-  const { data, isLoading, isError } = useQuery(queryConfig);
+  const queryConfig = Departments(1, 1000); // Fetch all departments for dropdown
+  const { data: departmentsData, isLoading, isError } = useQuery(queryConfig);
+  const data = departmentsData?.data || [];
   const axios = useAxios();
 
   const Department = data || [];
@@ -226,13 +227,14 @@ export default function CreateReport() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="department">القسم <span className="text-red-500">*</span></Label>
+                    <Label htmlFor="department">
+                      القسم <span className="text-red-500">*</span>
+                    </Label>
                     <Select
                       value={formData.departmentId}
                       onValueChange={(value) =>
                         handleInputChange("departmentId", value)
                       }
-                      required
                       disabled={
                         isLoading ||
                         isError ||
@@ -319,7 +321,9 @@ export default function CreateReport() {
 
                         <div className="grid grid-cols-1 gap-3">
                           <div className="space-y-2">
-                            <Label>اسم المهمة <span className="text-red-500">*</span></Label>
+                            <Label>
+                              اسم المهمة <span className="text-red-500">*</span>
+                            </Label>
                             <Textarea
                               placeholder="مثال: مراجعة الكود"
                               value={task.taskName}
@@ -330,12 +334,13 @@ export default function CreateReport() {
                                   e.target.value
                                 )
                               }
-                              required
                             />
                           </div>
 
                           <div className="space-y-2">
-                            <Label>الوصف <span className="text-red-500">*</span></Label>
+                            <Label>
+                              الوصف <span className="text-red-500">*</span>
+                            </Label>
                             <Textarea
                               placeholder="وصف تفصيلي للمهمة..."
                               rows={3}
@@ -347,14 +352,14 @@ export default function CreateReport() {
                                   e.target.value
                                 )
                               }
-                              required
                             />
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                             <div className="space-y-2">
                               <Label className="flex items-center gap-2">
-                                وقت البدء <span className="text-red-500">*</span>
+                                وقت البدء{" "}
+                                <span className="text-red-500">*</span>
                               </Label>
                               <Input
                                 type="time"
@@ -366,13 +371,13 @@ export default function CreateReport() {
                                     e.target.value
                                   )
                                 }
-                                required
                               />
                             </div>
 
                             <div className="space-y-2">
                               <Label className="flex items-center gap-2">
-                                وقت الانتهاء <span className="text-red-500">*</span>
+                                وقت الانتهاء{" "}
+                                <span className="text-red-500">*</span>
                               </Label>
                               <Input
                                 type="time"
@@ -384,7 +389,6 @@ export default function CreateReport() {
                                     e.target.value
                                   )
                                 }
-                                required
                               />
                             </div>
                           </div>

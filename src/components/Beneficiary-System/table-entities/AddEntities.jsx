@@ -44,8 +44,9 @@ export default function AddEntities({ refetch }) {
     }
   };
 
-  const configQuery = Min();
-  const { data: ministries } = useQuery(configQuery);
+  const configQuery = Min(1, 1000);
+  const { data: ministriesData } = useQuery(configQuery);
+  const ministries = ministriesData?.data || [];
 
   const axios = useAxios();
 
@@ -163,7 +164,13 @@ export default function AddEntities({ refetch }) {
                 disabled={isLoading || !ministries || ministries.length === 0}
               >
                 <SelectTrigger className="w-full h-11">
-                  <SelectValue placeholder={!ministries || ministries.length === 0 ? "لا توجد وزارات" : "اختر الوزارة"} />
+                  <SelectValue
+                    placeholder={
+                      !ministries || ministries.length === 0
+                        ? "لا توجد وزارات"
+                        : "اختر الوزارة"
+                    }
+                  />
                 </SelectTrigger>
                 <SelectContent>
                   {!ministries || ministries.length === 0 ? (
@@ -171,7 +178,7 @@ export default function AddEntities({ refetch }) {
                       لا توجد وزارات
                     </SelectItem>
                   ) : (
-                    ministries.map((ministry) => (
+                    ministries?.map((ministry) => (
                       <SelectItem
                         key={ministry.id}
                         value={ministry.id.toString()}

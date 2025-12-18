@@ -23,23 +23,29 @@ import DeleteMinistrys from "@/components/Beneficiary-System/table-ministrys/Del
 import { Min } from "@/api/route";
 import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
-import { useState, useMemo, useContext } from "react";
+import { useState, useContext } from "react";
 import Error from "@/components/ui/Error";
 import { Context } from "@/hooks/Context";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 export default function Miinistrys() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const configQuery = Min();
-  const { data, isLoading, isError, refetch } = useQuery(configQuery);
   const { userType } = useContext(Context);
-  const filteredData = useMemo(() => {
-    if (!data) return [];
-    if (!searchQuery.trim()) return data;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("");
 
-    return data.filter((ministry) =>
-      ministry.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  }, [data, searchQuery]);
+  const configQuery = Min(currentPage, pageSize, searchQuery);
+  const { data, isLoading, isError, refetch } = useQuery(configQuery);
+
+  const ministries = data?.data || [];
+  const pagination = data?.pagination;
 
   if (isLoading) {
     return (
@@ -62,7 +68,10 @@ export default function Miinistrys() {
             placeholder="ابحث باسم الوزارة..."
             className="pr-10 h-11"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
           />
         </div>
 
@@ -101,7 +110,7 @@ export default function Miinistrys() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredData.length === 0 ? (
+              {ministries.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={11}
@@ -111,10 +120,10 @@ export default function Miinistrys() {
                   </TableCell>
                 </TableRow>
               ) : (
-                filteredData.map((ministry, index) => (
+                ministries.map((ministry, index) => (
                   <TableRow key={ministry.id}>
                     <TableCell className="text-center font-mono font-semibold text-primary">
-                      {index + 1}
+                      {(currentPage - 1) * pageSize + index + 1}
                     </TableCell>
                     <TableCell className="text-center">
                       {ministry.name || "غير متوفر"}
@@ -178,6 +187,78 @@ export default function Miinistrys() {
           </Table>
         </div>
       </div>
+
+      {/* Pagination */}
+      {pagination && pagination.totalPages > 1 && (
+        <div className="flex items-center justify-between">
+          <div className="text-sm text-muted-foreground">
+            عرض {(currentPage - 1) * pageSize + 1} إلى{" "}
+            {Math.min(currentPage * pageSize, pagination.total)} من{" "}
+            {pagination.total} نتيجة
+          </div>
+
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                  className={
+                    currentPage === 1
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+
+              {[...Array(pagination.totalPages)].map((_, i) => {
+                const pageNumber = i + 1;
+                if (
+                  pageNumber === 1 ||
+                  pageNumber === pagination.totalPages ||
+                  (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <PaginationLink
+                        onClick={() => setCurrentPage(pageNumber)}
+                        isActive={currentPage === pageNumber}
+                        className="cursor-pointer"
+                      >
+                        {pageNumber}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                } else if (
+                  pageNumber === currentPage - 2 ||
+                  pageNumber === currentPage + 2
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <span className="px-4">...</span>
+                    </PaginationItem>
+                  );
+                }
+                return null;
+              })}
+
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() =>
+                    setCurrentPage((prev) =>
+                      Math.min(prev + 1, pagination.totalPages)
+                    )
+                  }
+                  className={
+                    currentPage === pagination.totalPages
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
+      )}
     </div>
   );
 }

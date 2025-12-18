@@ -1,21 +1,28 @@
 import { useAxios } from "@/hooks/useAxios";
 
 //Beneficiary System API Routes
-// Fetch all users
-export function GetAllUsers() {
+// Fetch all users with pagination
+export function GetAllUsers(page = 1, limit = 10, search = "") {
   const axios = useAxios();
   return {
-    queryKey: ["users"],
+    queryKey: ["users", page, limit, search],
     queryFn: async () => {
       try {
-        const response = await axios.get("users");
+        const response = await axios.get("users", {
+          params: {
+            page,
+            limit,
+            search,
+          },
+        });
 
-        return response.data?.data;
+        return response.data;
       } catch (error) {
-        console.error("Error fetching orders:", error);
-        return [];
+        console.error("Error fetching users:", error);
+        return { data: [], pagination: null };
       }
     },
+    keepPreviousData: true,
     staleTime: 10 * 60 * 1000,
     cacheTime: 15 * 60 * 1000,
     refetchOnWindowFocus: false,
@@ -63,44 +70,58 @@ export function GetAllRoles() {
   };
 }
 
-// Fetch all ministries
-export function Min() {
+// Fetch all ministries with pagination
+export function Min(page = 1, limit = 10, search = "") {
   const axios = useAxios();
   return {
-    queryKey: ["Ministry"],
+    queryKey: ["Ministry", page, limit, search],
     queryFn: async () => {
       try {
-        const response = await axios.get("contacts/ministries");
+        const response = await axios.get("contacts/ministries", {
+          params: {
+            page,
+            limit,
+            search,
+          },
+        });
 
-        return response.data?.data;
+        return response.data;
       } catch (error) {
-        console.error("Error fetching orders:", error);
-        return [];
+        console.error("Error fetching ministries:", error);
+        return { data: [], pagination: null };
       }
     },
-    // staleTime: 10 * 60 * 1000,
-    // cacheTime: 15 * 60 * 1000,
+    keepPreviousData: true,
+    staleTime: 10 * 60 * 1000,
+    cacheTime: 15 * 60 * 1000,
     refetchOnWindowFocus: false,
   };
 }
 
-// Fetch all entities
-export function Entitie() {
+// Fetch all entities with pagination
+export function Entitie(page = 1, limit = 10, search = "") {
   const axios = useAxios();
   return {
-    queryKey: ["Entitie"],
+    queryKey: ["Entitie", page, limit, search],
     queryFn: async () => {
       try {
-        const response = await axios.get("contacts/entities");
+        const response = await axios.get("contacts/entities", {
+          params: {
+            page,
+            limit,
+            search,
+          },
+        });
 
-        return response.data?.data;
+        return response.data;
       } catch (error) {
-        console.error("Error fetching orders:", error);
-        return [];
+        console.error("Error fetching entities:", error);
+        return { data: [], pagination: null };
       }
     },
-    // staleTime: 10 * 60 * 1000,
-    // cacheTime: 15 * 60 * 1000,
+    keepPreviousData: true,
+    staleTime: 10 * 60 * 1000,
+    cacheTime: 15 * 60 * 1000,
     refetchOnWindowFocus: false,
   };
 }
@@ -200,23 +221,30 @@ export function GetDailyReportById(id) {
   };
 }
 
-// Fetch all departments
-export function Departments() {
+// Fetch all departments with pagination
+export function Departments(page = 1, limit = 10, search = "") {
   const axios = useAxios();
   return {
-    queryKey: ["departments"],
+    queryKey: ["departments", page, limit, search],
     queryFn: async () => {
       try {
-        const response = await axios.get("departments");
+        const response = await axios.get("departments", {
+          params: {
+            page,
+            limit,
+            search,
+          },
+        });
 
-        return response.data?.data;
+        return response.data;
       } catch (error) {
-        console.error("Error fetching orders:", error);
-        return [];
+        console.error("Error fetching departments:", error);
+        return { data: [], pagination: null };
       }
     },
-    // staleTime: 10 * 60 * 1000,
-    // cacheTime: 15 * 60 * 1000,
+    keepPreviousData: true,
+    staleTime: 10 * 60 * 1000,
+    cacheTime: 15 * 60 * 1000,
     refetchOnWindowFocus: false,
   };
 }

@@ -26,10 +26,11 @@ import toast from "react-hot-toast";
 export default function AddUsers({ refetch }) {
   const axios = useAxios();
   const rolesQuery = GetAllRoles();
-  const departmentsQuery = Departments();
+  const departmentsQuery = Departments(1, 1000);
 
   const { data: rolesData } = useQuery(rolesQuery);
-  const { data: departmentsData } = useQuery(departmentsQuery);
+  const { data: departmentsDataResponse } = useQuery(departmentsQuery);
+  const departmentsData = departmentsDataResponse?.data || [];
 
   const [Loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);

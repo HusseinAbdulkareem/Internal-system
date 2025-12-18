@@ -1,16 +1,7 @@
 import { useContext, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  CheckCircle2,
-  XCircle,
-  Calendar,
-  User,
-  Briefcase,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { CheckCircle2, XCircle, Calendar, User, Briefcase } from "lucide-react";
 import { GetAllDailyReports } from "@/api/route";
 import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
@@ -19,6 +10,14 @@ import UpdateReport from "@/components/Staff-Reports/Reports/UpdateReport";
 import DeleteReport from "@/components/Staff-Reports/Reports/DeleteReport";
 import Error from "@/components/ui/Error";
 import { Context } from "@/hooks/Context";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 export default function Reports() {
   const { id } = useContext(Context);
@@ -185,31 +184,63 @@ export default function Reports() {
         )}
       </div>
 
-      {pagination && (
-        <div className="flex items-center justify-center gap-6 py-6 rounded-b-xl border-t">
-          <Button
-            variant="outline"
-            disabled={page <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="flex items-center gap-2 px-4 py-2"
-          >
-            <ChevronRight className="w-4 h-4" />
-            <span>السابق</span>
-          </Button>
-          <span className="text-base font-semibold px-4 py-2 rounded shadow">
-            صفحة {pagination.page} من {pagination.totalPages}
-          </span>
-          <Button
-            variant="outline"
-            disabled={page >= pagination.totalPages}
-            onClick={() =>
-              setPage((p) => Math.min(pagination.totalPages, p + 1))
-            }
-            className="flex items-center gap-2 px-4 py-2"
-          >
-            <span>التالي</span>
-            <ChevronLeft className="w-4 h-4" />
-          </Button>
+      {pagination && pagination.totalPages > 1 && (
+        <div className="flex items-center justify-between">
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                  className={
+                    page === 1
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+
+              {[...Array(pagination.totalPages)].map((_, i) => {
+                const pageNumber = i + 1;
+                if (
+                  pageNumber === 1 ||
+                  pageNumber === pagination.totalPages ||
+                  (pageNumber >= page - 1 && pageNumber <= page + 1)
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <PaginationLink
+                        onClick={() => setPage(pageNumber)}
+                        isActive={page === pageNumber}
+                        className="cursor-pointer"
+                      >
+                        {pageNumber}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                } else if (pageNumber === page - 2 || pageNumber === page + 2) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <span className="px-4">...</span>
+                    </PaginationItem>
+                  );
+                }
+                return null;
+              })}
+
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() =>
+                    setPage((prev) => Math.min(prev + 1, pagination.totalPages))
+                  }
+                  className={
+                    page === pagination.totalPages
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
         </div>
       )}
     </div>

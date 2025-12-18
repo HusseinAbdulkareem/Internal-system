@@ -25,13 +25,28 @@ import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import { Link } from "react-router-dom";
 import Error from "@/components/ui/Error";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Context } from "@/hooks/Context";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 export default function Users() {
-  const configQuery = GetAllUsers();
   const { userType, UserInfo } = useContext(Context);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const configQuery = GetAllUsers(currentPage, pageSize, searchQuery);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
+
+  const users = data?.data || [];
+  const pagination = data?.pagination;
   if (isLoading) {
     return (
       <div>
@@ -49,7 +64,15 @@ export default function Users() {
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div className="relative w-full">
           <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="ابحث باسم المستخدم..." className="pr-10 h-11" />
+          <Input
+            placeholder="ابحث باسم المستخدم..."
+            className="pr-10 h-11"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
+          />
         </div>
         <div className="w-full sm:w-auto">
           <AddUsers refetch={refetch} />
@@ -83,13 +106,13 @@ export default function Users() {
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[180px]">
                   الأقسام
                 </TableHead>
-                {/* <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
+                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
                   الإجراءات
-                </TableHead> */}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {data.length === 0 ? (
+              {users.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={14}
@@ -99,10 +122,10 @@ export default function Users() {
                   </TableCell>
                 </TableRow>
               ) : (
-                data.map((user, index) => (
+                users.map((user, index) => (
                   <TableRow key={user.id || user._id}>
                     <TableCell className="text-center font-mono font-semibold text-primary">
-                      {index + 1}
+                      {(currentPage - 1) * pageSize + index + 1}
                     </TableCell>
                     <TableCell className="text-center">
                       <span className="font-medium text-base">
@@ -114,7 +137,7 @@ export default function Users() {
                         {user.fullName || "-"}
                       </span>
                     </TableCell>
-                    {/* 
+                    {/*                     
                     <TableCell className="text-center">
                       <span className="font-medium">{user.phone || "-"}</span>
                     </TableCell> */}
@@ -134,7 +157,7 @@ export default function Users() {
                           )
                         : "-"}
                     </TableCell>
-                    {/* <TableCell className="text-center">
+                    <TableCell className="text-center">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -151,7 +174,8 @@ export default function Users() {
                         >
                           <DropdownMenuLabel>الإجراءات</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-                          {(userType === "Super Admin" || userType === "Admin") && (
+                          {(userType === "Super Admin" ||
+                            userType === "Admin") && (
                             <DropdownMenuItem asChild>
                               <Link
                                 to={`/portfolio/${user.id}`}
@@ -174,7 +198,7 @@ export default function Users() {
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
-                    </TableCell> */}
+                    </TableCell>
                   </TableRow>
                 ))
               )}
@@ -182,6 +206,75 @@ export default function Users() {
           </Table>
         </div>
       </div>
+
+      {/* Pagination */}
+      {pagination && pagination.totalPages > 1 && (
+        <div className="flex items-center justify-between">
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
+                  className={
+                    currentPage === 1
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+
+              {[...Array(pagination.totalPages)].map((_, i) => {
+                const pageNumber = i + 1;
+                if (
+                  pageNumber === 1 ||
+                  pageNumber === pagination.totalPages ||
+                  (pageNumber >= currentPage - 1 &&
+                    pageNumber <= currentPage + 1)
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <PaginationLink
+                        onClick={() => setCurrentPage(pageNumber)}
+                        isActive={currentPage === pageNumber}
+                        className="cursor-pointer"
+                      >
+                        {pageNumber}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                } else if (
+                  pageNumber === currentPage - 2 ||
+                  pageNumber === currentPage + 2
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <span className="px-4">...</span>
+                    </PaginationItem>
+                  );
+                }
+                return null;
+              })}
+
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() =>
+                    setCurrentPage((prev) =>
+                      Math.min(prev + 1, pagination.totalPages)
+                    )
+                  }
+                  className={
+                    currentPage === pagination.totalPages
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
+      )}
     </div>
   );
 }

@@ -8,7 +8,15 @@ import {
   TableRow,
 } from "../../components/ui/table";
 import { Button } from "../../components/ui/button";
-import { MoreHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
+import { MoreHorizontal } from "lucide-react";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,8 +43,10 @@ export default function Dashboard() {
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
   const allContacts = data?.data || [];
   const { userType } = useContext(Context);
-  const { data: entities } = useQuery(Entitie());
-  const { data: ministries } = useQuery(Min());
+  const { data: entitiesData } = useQuery(Entitie(1, 1000));
+  const entities = entitiesData?.data || [];
+  const { data: ministriesData } = useQuery(Min(1, 1000));
+  const ministries = ministriesData?.data || [];
   const limit = 10;
 
   const {
@@ -76,8 +86,8 @@ export default function Dashboard() {
             setMinistryId={setMinistryId}
             entityId={entityId}
             setEntityId={setEntityId}
-            ministries={ministries || []}
-            entities={entities || []}
+            ministries={ministries}
+            entities={entities}
             onClearFilters={handleClearFilters}
           />
           <div className="mt-4">
@@ -231,31 +241,68 @@ export default function Dashboard() {
         </div>
 
         {/* pagination */}
-        {pagination?.totalPages > 1 && (
-          <div className="flex items-center justify-center gap-6 py-6 rounded-b-xl border-t">
-            <Button
-              variant="outline"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="flex items-center gap-2 px-4 py-2"
-            >
-              <ChevronRight className="w-4 h-4" />
-              <span>السابق</span>
-            </Button>
-            <span className="text-base font-semibold px-4 py-2 rounded shadow">
-              صفحة {pagination.page} من {pagination.totalPages}
-            </span>
-            <Button
-              variant="outline"
-              disabled={page >= pagination.totalPages}
-              onClick={() =>
-                setPage((p) => Math.min(pagination.totalPages, p + 1))
-              }
-              className="flex items-center gap-2 px-4 py-2"
-            >
-              <span>التالي</span>
-              <ChevronLeft className="w-4 h-4" />
-            </Button>
+        {pagination && pagination.totalPages > 1 && (
+          <div className="flex items-center justify-between px-6 py-4 border-t">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
+                    onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                    className={
+                      page === 1
+                        ? "pointer-events-none opacity-50"
+                        : "cursor-pointer"
+                    }
+                  />
+                </PaginationItem>
+
+                {[...Array(pagination.totalPages)].map((_, i) => {
+                  const pageNumber = i + 1;
+                  if (
+                    pageNumber === 1 ||
+                    pageNumber === pagination.totalPages ||
+                    (pageNumber >= page - 1 && pageNumber <= page + 1)
+                  ) {
+                    return (
+                      <PaginationItem key={pageNumber}>
+                        <PaginationLink
+                          onClick={() => setPage(pageNumber)}
+                          isActive={page === pageNumber}
+                          className="cursor-pointer"
+                        >
+                          {pageNumber}
+                        </PaginationLink>
+                      </PaginationItem>
+                    );
+                  } else if (
+                    pageNumber === page - 2 ||
+                    pageNumber === page + 2
+                  ) {
+                    return (
+                      <PaginationItem key={pageNumber}>
+                        <span className="px-4">...</span>
+                      </PaginationItem>
+                    );
+                  }
+                  return null;
+                })}
+
+                <PaginationItem>
+                  <PaginationNext
+                    onClick={() =>
+                      setPage((prev) =>
+                        Math.min(prev + 1, pagination.totalPages)
+                      )
+                    }
+                    className={
+                      page === pagination.totalPages
+                        ? "pointer-events-none opacity-50"
+                        : "cursor-pointer"
+                    }
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         )}
       </div>

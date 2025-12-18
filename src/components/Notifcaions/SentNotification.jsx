@@ -21,11 +21,13 @@ import toast from "react-hot-toast";
 export default function SentNotification({ refetch }) {
   const axios = useAxios();
 
-  const ConfigQueryUsers = GetAllUsers();
-  const ConfigQueryDepartments = Departments();
+  const ConfigQueryUsers = GetAllUsers(1, 1000);
+  const ConfigQueryDepartments = Departments(1, 1000);
 
-  const { data: users } = useQuery(ConfigQueryUsers);
-  const { data: departments } = useQuery(ConfigQueryDepartments);
+  const { data: usersDataResponse } = useQuery(ConfigQueryUsers);
+  const users = usersDataResponse?.data || [];
+  const { data: departmentsDataResponse } = useQuery(ConfigQueryDepartments);
+  const departments = departmentsDataResponse?.data || [];
 
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({

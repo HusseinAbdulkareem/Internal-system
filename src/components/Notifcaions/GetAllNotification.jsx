@@ -21,8 +21,9 @@ import DeleteNotifcaion from "@/components/Notifcaions/DeleteNotifcaion";
 export default function GetAllNotification() {
   const axios = useAxios();
   const { userType } = useContext(Context);
-  const ConfigQueryDepartmentId = Departments();
-  const { data: departments } = useQuery(ConfigQueryDepartmentId);
+  const ConfigQueryDepartmentId = Departments(1, 1000);
+  const { data: departmentsDataResponse } = useQuery(ConfigQueryDepartmentId);
+  const departments = departmentsDataResponse?.data || [];
 
   const [page, setPage] = useState(1);
   const limit = 10;

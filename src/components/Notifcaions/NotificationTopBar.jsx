@@ -14,8 +14,9 @@ import { Departments } from "@/api/route";
 
 export default function NotificationTopBar() {
   const axios = useAxios();
-  const ConfigQueryDepartmentId = Departments();
-  const { data: departments } = useQuery(ConfigQueryDepartmentId);
+  const ConfigQueryDepartmentId = Departments(1, 1000);
+  const { data: departmentsDataResponse } = useQuery(ConfigQueryDepartmentId);
+  const departments = departmentsDataResponse?.data || [];
 
   const { data: notifications } = useQuery({
     queryKey: ["notifications"],

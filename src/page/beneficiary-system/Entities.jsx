@@ -17,30 +17,70 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
 import { Entitie } from "@/api/route";
 import { useQuery } from "@tanstack/react-query";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import AddEntities from "@/components/Beneficiary-System/table-entities/AddEntities";
 import UpdateEntities from "@/components/Beneficiary-System/table-entities/UpdateEntities";
 import DeleteEntities from "@/components/Beneficiary-System/table-entities/DeleteEntities";
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import Error from "@/components/ui/Error";
 import { Context } from "@/hooks/Context";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 export default function Entities() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const configQuery = Entitie();
-  const { data, isLoading, isError, refetch } = useQuery(configQuery);
   const { userType } = useContext(Context);
-  const filteredData =
-    data && searchQuery.trim()
-      ? data.filter(
-          (entity) =>
-            (entity.name && entity.name.includes(searchQuery)) ||
-            (entity.phone && entity.phone.includes(searchQuery))
-        )
-      : data;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(10);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Fetch all entities at once
+  const configQuery = Entitie(1, 10000);
+  const { data, isLoading, isError, refetch } = useQuery(configQuery);
+
+  // Client-side filtering and pagination
+  const { entities, pagination } = useMemo(() => {
+    const allEntities = data?.data || [];
+    let filtered = allEntities;
+
+    // Apply search filter
+    if (searchQuery) {
+      filtered = filtered.filter((entity) => {
+        const searchLower = searchQuery.toLowerCase();
+        return (
+          entity.name?.toLowerCase().includes(searchLower) ||
+          entity.ministry?.name?.toLowerCase().includes(searchLower) ||
+          entity.phone?.toLowerCase().includes(searchLower) ||
+          entity.email?.toLowerCase().includes(searchLower) ||
+          entity.address?.toLowerCase().includes(searchLower)
+        );
+      });
+    }
+
+    // Calculate pagination
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / pageSize);
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const paginatedData = filtered.slice(startIndex, endIndex);
+
+    return {
+      entities: paginatedData,
+      pagination: {
+        page: currentPage,
+        limit: pageSize,
+        total,
+        totalPages,
+      },
+    };
+  }, [data?.data, searchQuery, currentPage, pageSize]);
 
   if (isLoading) {
     return (
@@ -62,7 +102,10 @@ export default function Entities() {
             placeholder="ابحث باسم الجهة أو الرقم..."
             className="pr-10 h-11"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
           />
         </div>
 
@@ -103,20 +146,20 @@ export default function Entities() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredData.length === 0 ? (
+              {entities.length === 0 ? (
                 <TableRow>
                   <TableCell
-                    colSpan={6}
+                    colSpan={7}
                     className="text-center py-8 text-muted-foreground"
                   >
                     لا توجد نتائج
                   </TableCell>
                 </TableRow>
               ) : (
-                filteredData.map((entity, index) => (
+                entities.map((entity, index) => (
                   <TableRow key={entity._id}>
                     <TableCell className="text-center font-mono font-semibold text-primary">
-                      {index + 1}
+                      {(currentPage - 1) * pageSize + index + 1}
                     </TableCell>
                     <TableCell className="text-center">
                       <p className="font-medium text-base">
@@ -181,6 +224,75 @@ export default function Entities() {
           </Table>
         </div>
       </div>
+
+      {/* Pagination */}
+      {pagination && pagination.totalPages > 1 && (
+        <div className="flex items-center justify-between">
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
+                  className={
+                    currentPage === 1
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+
+              {[...Array(pagination.totalPages)].map((_, i) => {
+                const pageNumber = i + 1;
+                if (
+                  pageNumber === 1 ||
+                  pageNumber === pagination.totalPages ||
+                  (pageNumber >= currentPage - 1 &&
+                    pageNumber <= currentPage + 1)
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <PaginationLink
+                        onClick={() => setCurrentPage(pageNumber)}
+                        isActive={currentPage === pageNumber}
+                        className="cursor-pointer"
+                      >
+                        {pageNumber}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                } else if (
+                  pageNumber === currentPage - 2 ||
+                  pageNumber === currentPage + 2
+                ) {
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <span className="px-4">...</span>
+                    </PaginationItem>
+                  );
+                }
+                return null;
+              })}
+
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() =>
+                    setCurrentPage((prev) =>
+                      Math.min(prev + 1, pagination.totalPages)
+                    )
+                  }
+                  className={
+                    currentPage === pagination.totalPages
+                      ? "pointer-events-none opacity-50"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
+      )}
     </div>
   );
 }
