@@ -83,9 +83,9 @@ export default function Users() {
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[180px]">
                   الأقسام
                 </TableHead>
-                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
+                {/* <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
                   الإجراءات
-                </TableHead>
+                </TableHead> */}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -134,7 +134,7 @@ export default function Users() {
                           )
                         : "-"}
                     </TableCell>
-                    <TableCell className="text-center">
+                    {/* <TableCell className="text-center">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -174,7 +174,7 @@ export default function Users() {
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
-                    </TableCell>
+                    </TableCell> */}
                   </TableRow>
                 ))
               )}
