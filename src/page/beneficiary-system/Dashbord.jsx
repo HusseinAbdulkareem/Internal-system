@@ -138,6 +138,9 @@ export default function Dashboard() {
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[130px]">
                   الشركة
                 </TableHead>
+                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[130px]">
+                  الموظف
+                </TableHead>
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
                   الإجراءات
                 </TableHead>
@@ -192,6 +195,9 @@ export default function Dashboard() {
                     </TableCell>
                     <TableCell className="text-center text-sm font-medium">
                       {contact.companyName || "غير متوفر"}
+                    </TableCell>
+                    <TableCell className="text-center text-sm font-medium">
+                      {contact?.user?.fullName || "غير متوفر"}
                     </TableCell>
                     <TableCell className="text-center">
                       <DropdownMenu>
