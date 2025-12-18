@@ -54,15 +54,7 @@ export default function Login() {
         setUserToken(response.data?.data);
         toast("تم تسجيل الدخول بنجاح", { duration: 700 });
 
-        const userRole = response.data?.data?.userRole?.role?.name;
-        if (userRole === "Super Admin") {
-          navigate("/reports-dashboard");
-        } else if (userRole === "Employee") {
-          navigate("/create-report");
-        } else {
-          // للأدوار الأخرى (Admin, etc.)
-          navigate("/dashboard");
-        }
+        navigate("/");
       } else if (response.status === 400 || response.status === 401) {
         toast("اسم المستخدم أو كلمة المرور غير صحيحة");
       } else if (response.status === 403) {

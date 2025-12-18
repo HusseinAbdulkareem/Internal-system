@@ -235,7 +235,7 @@ export const HandleRoutes = () => {
   if (userType === "Employee") {
     return [
       {
-        path: "/create-report",
+        path: "/",
         component: CreateReport,
         icon: FilePlus,
         name: "  انشاء تقرير",
@@ -261,7 +261,7 @@ export const HandleRoutes = () => {
       },
 
       {
-        path: "/",
+        path: "/dashboard",
         component: Dashboard,
         icon: FilePlus,
         name: " الجهات المستفيدة",

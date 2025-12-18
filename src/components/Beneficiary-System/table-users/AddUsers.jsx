@@ -186,6 +186,7 @@ export default function AddUsers({ refetch }) {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, age: e.target.value }))
                 }
+                required
               />
             </div>
             <div className="grid gap-3">
@@ -197,6 +198,7 @@ export default function AddUsers({ refetch }) {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, address: e.target.value }))
                 }
+                required
               />
             </div>
             <div className="grid gap-3">
@@ -211,6 +213,7 @@ export default function AddUsers({ refetch }) {
                     graduation: e.target.value,
                   }))
                 }
+                required
               />
             </div>
             <div className="grid gap-3">
@@ -222,6 +225,7 @@ export default function AddUsers({ refetch }) {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, jobTitle: e.target.value }))
                 }
+                required
               />
             </div>
             <div className="grid gap-3">
@@ -234,7 +238,7 @@ export default function AddUsers({ refetch }) {
                 required
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="اختر الجنس" />
+                  <SelectValue required placeholder="اختر الجنس" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="male">ذكر</SelectItem>
@@ -269,7 +273,11 @@ export default function AddUsers({ refetch }) {
                 </SelectTrigger>
                 <SelectContent>
                   {rolesData?.map((role) => (
-                    <SelectItem key={role.id} value={role.id.toString()}>
+                    <SelectItem
+                      key={role.id}
+                      value={role.id.toString()}
+                      required
+                    >
                       {role.name}
                     </SelectItem>
                   ))}
@@ -290,7 +298,11 @@ export default function AddUsers({ refetch }) {
                 </SelectTrigger>
                 <SelectContent>
                   {departmentsData?.map((dept) => (
-                    <SelectItem key={dept.id} value={dept.id.toString()}>
+                    <SelectItem
+                      key={dept.id}
+                      value={dept.id.toString()}
+                      required
+                    >
                       {dept.name}
                     </SelectItem>
                   ))}
