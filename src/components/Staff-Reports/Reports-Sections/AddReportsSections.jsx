@@ -1,64 +1,78 @@
+import { useState } from "react";
+import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAxios } from "@/hooks/useAxios";
-import { useState } from "react";
-import toast from "react-hot-toast";
+
 export default function AddReportsSections({ refetch }) {
-  const [open, setOpen] = useState(false);
-  const [loading, setLoding] = useState(false);
   const axios = useAxios();
-  const [formData, setFormData] = useState({
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const initialFormState = {
     name: "",
     description: "",
-  });
+  };
 
-  const handlelSubmit = async (e) => {
-    setLoding(true);
+  const [formData, setFormData] = useState(initialFormState);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+
     try {
       const response = await axios.post("departments", formData);
-      if (
-        response.status === 400 ||
-        response.status === 401 ||
-        response.status === 409 ||
-        response.status === 403 ||
-        response.status === 404 ||
-        response.status === 500
-      ) {
-        toast(response.data?.error?.message);
+
+      if (response.status >= 400) {
+        const errorMsg =
+          response.data?.error?.message || "حدث خطأ أثناء الإرسال";
+        toast(errorMsg);
         return;
       }
 
       toast("تم اضافة قسم جديد");
       refetch();
       setOpen(false);
-      setFormData({ name: "", description: "" });
-    } catch {
-      toast("حدث خطأ أثناء الإرسال ");
-      setLoding(false);
+    } catch (error) {
+      const errorMsg =
+        error.response?.data?.error?.message || "حدث خطأ أثناء الإرسال";
+      toast(errorMsg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInputChange = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleDialogChange = (isOpen) => {
+    setOpen(isOpen);
+    if (!isOpen) {
+      setFormData(initialFormState);
+      setLoading(false);
     }
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleDialogChange}>
       <DialogTrigger asChild>
         <Button>إضافة قسم جديد</Button>
       </DialogTrigger>
+
       <DialogContent className="sm:max-w-[625px]" dir="rtl">
-        <form onSubmit={handlelSubmit}>
-          <DialogHeader className="text-center mb-8 underline ">
+        <form onSubmit={handleSubmit}>
+          <DialogHeader className="text-center mb-8 underline">
             <DialogTitle className="text-center text-xl">
               إضافة قسم جديد
             </DialogTitle>
@@ -66,40 +80,43 @@ export default function AddReportsSections({ refetch }) {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-3">
-              <Label htmlFor="name-1"> اسم القسم</Label>
+              <Label htmlFor="name">
+                اسم القسم <span className="text-red-500">*</span>
+              </Label>
               <Input
-                id="name-1"
+                id="name"
                 name="name"
                 value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                required
+                onChange={(e) => handleInputChange("name", e.target.value)}
               />
             </div>
 
             <div className="grid gap-3">
-              <Label htmlFor="description-1"> الوصف </Label>
+              <Label htmlFor="description">
+                الوصف <span className="text-red-500">*</span>
+              </Label>
               <Input
-                id="description-1"
+                id="description"
                 type="text"
                 name="description"
                 value={formData.description}
                 onChange={(e) =>
-                  setFormData({ ...formData, description: e.target.value })
+                  handleInputChange("description", e.target.value)
                 }
               />
             </div>
           </div>
 
           <DialogFooter className="mt-6">
-            <div className="  flex justify-between  gap-4 items-center">
+            <div className="flex justify-between gap-4 items-center">
               <Button type="submit" disabled={loading}>
-                حفظ{" "}
+                {loading ? "جاري الحفظ..." : "حفظ"}
               </Button>
 
               <DialogClose asChild>
-                <Button variant="outline"> اغلاق </Button>
+                <Button type="button" variant="outline">
+                  اغلاق
+                </Button>
               </DialogClose>
             </div>
           </DialogFooter>

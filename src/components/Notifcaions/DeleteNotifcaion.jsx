@@ -1,5 +1,3 @@
-import React from "react";
-
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,7 +15,6 @@ import { useAxios } from "@/hooks/useAxios";
 import toast from "react-hot-toast";
 
 export default function DeleteNotifcaion({ data, refetch }) {
-  console.log(data, " this is data");
   const [isOpen, setIsOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const axios = useAxios();
@@ -25,7 +22,9 @@ export default function DeleteNotifcaion({ data, refetch }) {
   const handleDelete = async () => {
     setIsDeleting(true);
     try {
-      const response = await axios.delete(`/notifications/${data._id}`);
+      const notificationId = data?.id || data?._id;
+      const response = await axios.delete(`/notifications/${notificationId}`);
+
       if (
         response.status === 400 ||
         response.status === 401 ||
@@ -38,12 +37,18 @@ export default function DeleteNotifcaion({ data, refetch }) {
         return;
       }
 
-      toast("تم حذف الاشعار");
+      toast("تم حذف الإشعار بنجاح");
 
-      refetch();
+      if (refetch) {
+        refetch();
+      }
       setIsOpen(false);
-    } catch {
-      toast("حدث خطأ أثناء حذف المستخدم");
+    } catch (error) {
+      toast(
+        error.response?.data?.error?.message ||
+          error.response?.data?.message ||
+          "حدث خطأ أثناء حذف الإشعار"
+      );
     } finally {
       setIsDeleting(false);
     }
@@ -72,7 +77,7 @@ export default function DeleteNotifcaion({ data, refetch }) {
           </DialogTitle>
 
           <DialogDescription className="text-base text-muted-foreground text-center">
-            هل أنت متأكد من حذف هذه الاشعار
+            هل أنت متأكد من حذف هذا الإشعار؟ لا يمكن التراجع عن هذا الإجراء.
           </DialogDescription>
         </DialogHeader>
 
@@ -103,7 +108,7 @@ export default function DeleteNotifcaion({ data, refetch }) {
               ) : (
                 <>
                   <Trash2 className="h-4 w-4" />
-                  حذف الجهة
+                  حذف الإشعار
                 </>
               )}
             </Button>

@@ -41,10 +41,10 @@ export default function CreateReport() {
         description: "",
         startTime: "",
         endTime: "",
-        notes: "",
-        actionTaken: "",
       },
     ],
+    notes: "",
+    actionTaken: "",
     suggestions: "",
     complaints: "",
     obstacles: "",
@@ -90,10 +90,10 @@ export default function CreateReport() {
             description: "",
             startTime: "",
             endTime: "",
-            notes: "",
-            actionTaken: "",
           },
         ],
+        notes: "",
+        actionTaken: "",
         suggestions: "",
         complaints: "",
         obstacles: "",
@@ -136,8 +136,6 @@ export default function CreateReport() {
           description: "",
           startTime: "",
           endTime: "",
-          notes: "",
-          actionTaken: "",
         },
       ],
     }));
@@ -165,9 +163,9 @@ export default function CreateReport() {
           description: task.description,
           startTime: task.startTime || undefined,
           endTime: task.endTime || undefined,
-          notes: task.notes || undefined,
-          actionTaken: task.actionTaken || undefined,
         })),
+      notes: formData.notes || "None",
+      actionTaken: formData.actionTaken || "None",
       suggestions: formData.suggestions || "None",
       complaints: formData.complaints || "None",
       obstacles: formData.obstacles || "None",
@@ -187,10 +185,10 @@ export default function CreateReport() {
           description: "",
           startTime: "",
           endTime: "",
-          notes: "",
-          actionTaken: "",
         },
       ],
+      notes: "",
+      actionTaken: "",
       suggestions: "",
       complaints: "",
       obstacles: "",
@@ -228,15 +226,32 @@ export default function CreateReport() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="department">القسم</Label>
+                    <Label htmlFor="department">القسم <span className="text-red-500">*</span></Label>
                     <Select
                       value={formData.departmentId}
                       onValueChange={(value) =>
                         handleInputChange("departmentId", value)
                       }
+                      required
+                      disabled={
+                        isLoading ||
+                        isError ||
+                        !Department ||
+                        Department.length === 0
+                      }
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder="اختر القسم" />
+                        <SelectValue
+                          placeholder={
+                            isLoading
+                              ? "جاري التحميل..."
+                              : isError
+                              ? "حدث خطأ في تحميل الأقسام"
+                              : !Department || Department.length === 0
+                              ? "لا توجد أقسام"
+                              : "اختر القسم"
+                          }
+                        />
                       </SelectTrigger>
                       <SelectContent>
                         {isLoading ? (
@@ -246,6 +261,10 @@ export default function CreateReport() {
                         ) : isError ? (
                           <SelectItem value="error" disabled>
                             حدث خطأ في تحميل الأقسام
+                          </SelectItem>
+                        ) : !Department || Department.length === 0 ? (
+                          <SelectItem value="no-departments" disabled>
+                            لا توجد أقسام
                           </SelectItem>
                         ) : (
                           Department.map((dept) => (
@@ -300,7 +319,7 @@ export default function CreateReport() {
 
                         <div className="grid grid-cols-1 gap-3">
                           <div className="space-y-2">
-                            <Label>اسم المهمة</Label>
+                            <Label>اسم المهمة <span className="text-red-500">*</span></Label>
                             <Textarea
                               placeholder="مثال: مراجعة الكود"
                               value={task.taskName}
@@ -311,11 +330,12 @@ export default function CreateReport() {
                                   e.target.value
                                 )
                               }
+                              required
                             />
                           </div>
 
                           <div className="space-y-2">
-                            <Label>الوصف</Label>
+                            <Label>الوصف <span className="text-red-500">*</span></Label>
                             <Textarea
                               placeholder="وصف تفصيلي للمهمة..."
                               rows={3}
@@ -327,13 +347,14 @@ export default function CreateReport() {
                                   e.target.value
                                 )
                               }
+                              required
                             />
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                             <div className="space-y-2">
                               <Label className="flex items-center gap-2">
-                                وقت البدء
+                                وقت البدء <span className="text-red-500">*</span>
                               </Label>
                               <Input
                                 type="time"
@@ -345,12 +366,13 @@ export default function CreateReport() {
                                     e.target.value
                                   )
                                 }
+                                required
                               />
                             </div>
 
                             <div className="space-y-2">
                               <Label className="flex items-center gap-2">
-                                وقت الانتهاء
+                                وقت الانتهاء <span className="text-red-500">*</span>
                               </Label>
                               <Input
                                 type="time"
@@ -362,40 +384,7 @@ export default function CreateReport() {
                                     e.target.value
                                   )
                                 }
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <div className="space-y-2">
-                              <Label>ملاحظات</Label>
-                              <Textarea
-                                placeholder="ملاحظات إضافية..."
-                                rows={2}
-                                value={task.notes}
-                                onChange={(e) =>
-                                  handleTaskChange(
-                                    index,
-                                    "notes",
-                                    e.target.value
-                                  )
-                                }
-                              />
-                            </div>
-
-                            <div className="space-y-2">
-                              <Label>الإجراء المتخذ</Label>
-                              <Textarea
-                                placeholder="الإجراءات التي تم اتخاذها..."
-                                rows={2}
-                                value={task.actionTaken}
-                                onChange={(e) =>
-                                  handleTaskChange(
-                                    index,
-                                    "actionTaken",
-                                    e.target.value
-                                  )
-                                }
+                                required
                               />
                             </div>
                           </div>
@@ -414,6 +403,31 @@ export default function CreateReport() {
                   </Label>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="notes">ملاحظات</Label>
+                      <Textarea
+                        id="notes"
+                        placeholder="ملاحظات إضافية..."
+                        rows={3}
+                        value={formData.notes}
+                        onChange={(e) =>
+                          handleInputChange("notes", e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="actionTaken">الإجراء المتخذ</Label>
+                      <Textarea
+                        id="actionTaken"
+                        placeholder="الإجراءات التي تم اتخاذها..."
+                        rows={3}
+                        value={formData.actionTaken}
+                        onChange={(e) =>
+                          handleInputChange("actionTaken", e.target.value)
+                        }
+                      />
+                    </div>
                     {/* الاقتراحات */}
                     <div className="space-y-2">
                       <Label htmlFor="suggestions">الاقتراحات</Label>

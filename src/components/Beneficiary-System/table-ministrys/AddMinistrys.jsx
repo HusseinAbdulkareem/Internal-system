@@ -17,7 +17,6 @@ import { Loader2 } from "lucide-react";
 export default function AddMinistrys({ refetch }) {
   const initialFormState = {
     name: "",
-    email: "",
     phone: "",
     address: "",
   };
@@ -44,11 +43,6 @@ export default function AddMinistrys({ refetch }) {
       return;
     }
 
-    if (formData.email === "") {
-      toast("يرجى ملئ البريد الإلكتروني");
-      return;
-    }
-
     if (formData.phone.length !== 11) {
       toast("رقم الهاتف يجب ان يكون 11 رقمًا");
       return;
@@ -63,7 +57,6 @@ export default function AddMinistrys({ refetch }) {
       const response = await axios.post("contacts/ministries", formData);
       setFormData({
         name: "",
-        email: "",
         phone: "",
         address: "",
       });

@@ -93,7 +93,7 @@ export default function Reports() {
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-3 h-3 ml-1" /> مجاز
+                        <XCircle className="w-3 h-3 ml-1" /> لم يكمل
                       </>
                     )}
                   </Badge>
@@ -136,13 +136,13 @@ export default function Reports() {
                 <div className="flex justify-between items-center">
                   <ReportDeatils data={report} />
 
-                  <div className="flex items-center gap-2">
+                  {/* <div className="flex items-center gap-2">
                     <UpdateReport
                       className="w-4 h-4 text-red-600 cursor-pointer mt-4"
                       data={report}
                       refetch={refetch}
                     />
-                  </div>
+                  </div> */}
 
                   {UserInfo === "Hussein Abdulkareem" && (
                     <div className="flex items-center gap-2">

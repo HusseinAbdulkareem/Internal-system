@@ -65,7 +65,7 @@ export default function GetAllNotification() {
 
   return (
     <div className="p-2 sm:p-4 lg:p-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto ">
         <Card>
           <CardHeader className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
@@ -75,23 +75,25 @@ export default function GetAllNotification() {
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-2 sm:space-y-3 p-3 sm:p-6 grid sm:grid-cols-2 gap-10 items-center ">
+          <CardContent className="space-y-2 sm:space-y-3 p-3 sm:p-6">
             {notifications?.length === 0 ? (
               <div className="text-center py-8 sm:py-12">
-                <Bell className="w-12 h-12 sm:w-16 sm:h-16 mx-auto text-muted-foreground mb-4" />
-                <p className="text-muted-foreground text-sm sm:text-lg">
-                  لا توجد إشعارات
-                </p>
+                <Bell className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                <p className="text-muted-foreground">لا توجد إشعارات</p>
               </div>
             ) : (
               notifications?.map((notification) => (
                 <Card
                   key={notification.id}
-                  className={`${notification.isRead}.  border-r-4 transition-all hover:shadow-md`}
+                  className={`${
+                    notification.isRead
+                      ? "border-r-muted-foreground"
+                      : "border-r-primary"
+                  } border-r-4 transition-all hover:shadow-md `}
                 >
-                  <CardContent className="p-3 sm:p-4">
+                  <CardContent className="p-3 grid sm:p-4">
                     <div className="flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
-                      <div className="flex-1 space-y-2 sm:space-y-3 w-full">
+                      <div className="flex-1 space-y-2  sm:space-y-3 w-full">
                         <div>
                           <h3 className="font-bold text-base sm:text-lg text-primary">
                             {notification.metadata?.title || "إشعار"}
@@ -99,7 +101,7 @@ export default function GetAllNotification() {
                         </div>
 
                         <div>
-                          <p className="text-sm sm:text-base text-foreground">
+                          <p className="text-sm   sm:text-base text-foreground">
                             {notification.message}
                           </p>
                         </div>
@@ -149,7 +151,7 @@ export default function GetAllNotification() {
                       {(userType === "Super Admin" || userType === "Admin") && (
                         <div className="flex sm:flex-col gap-2 w-full sm:w-auto justify-end sm:justify-start">
                           <DeleteNotifcaion
-                            data={notifications}
+                            data={notification}
                             refetch={refetch}
                           />
                         </div>
@@ -163,7 +165,7 @@ export default function GetAllNotification() {
         </Card>
       </div>
 
-      {pagination && (
+      {pagination && pagination.totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6 py-4 sm:py-6 rounded-b-xl border-t max-w-7xl mx-auto">
           <Button
             variant="outline"

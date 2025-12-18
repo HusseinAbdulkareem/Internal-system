@@ -72,9 +72,9 @@ export default function Users() {
                   الاسم الكامل
                 </TableHead>
 
-                <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
+                {/* <TableHead className="text-center font-bold text-base whitespace-nowrap w-[120px]">
                   رقم الهاتف
-                </TableHead>
+                </TableHead> */}
 
                 <TableHead className="text-center font-bold text-base whitespace-nowrap w-[100px]">
                   الدور
@@ -114,10 +114,10 @@ export default function Users() {
                         {user.fullName || "-"}
                       </span>
                     </TableCell>
-
+                    {/* 
                     <TableCell className="text-center">
                       <span className="font-medium">{user.phone || "-"}</span>
-                    </TableCell>
+                    </TableCell> */}
 
                     <TableCell className="text-center">
                       <span className="font-medium">
@@ -151,18 +151,17 @@ export default function Users() {
                         >
                           <DropdownMenuLabel>الإجراءات</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-                          {userType === "Super Admin" ||
-                            (UserInfo === "Hussein Abdulkareem" && (
-                              <DropdownMenuItem asChild>
-                                <Link
-                                  to={`/portfolio/${user.id}`}
-                                  className="flex items-center w-full px-2 py-1 gap-2 text-sm hover:bg-secondary/50 rounded-md"
-                                >
-                                  <PersonStanding className="ml-1 h-4 w-4" />
-                                  عرض الملف الشخصي
-                                </Link>
-                              </DropdownMenuItem>
-                            ))}
+                          {(userType === "Super Admin" || userType === "Admin") && (
+                            <DropdownMenuItem asChild>
+                              <Link
+                                to={`/portfolio/${user.id}`}
+                                className="flex items-center w-full px-2 py-1 gap-2 text-sm hover:bg-secondary/50 rounded-md"
+                              >
+                                <PersonStanding className="ml-1 h-4 w-4" />
+                                عرض الملف الشخصي
+                              </Link>
+                            </DropdownMenuItem>
+                          )}
                           <DropdownMenuItem asChild>
                             <UpdataUsers data={user} refetch={refetch} />
                           </DropdownMenuItem>

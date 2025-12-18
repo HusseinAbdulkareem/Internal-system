@@ -117,18 +117,18 @@ export default function Miinistrys() {
                       {index + 1}
                     </TableCell>
                     <TableCell className="text-center">
-                      {ministry.name || "-"}
+                      {ministry.name || "غير متوفر"}
                     </TableCell>
 
                     <TableCell className="text-center">
-                      {ministry.email || "-"}
+                      {ministry.email || "غير متوفر"}
                     </TableCell>
 
                     <TableCell className="text-center ">
-                      {ministry.phone || "-"}
+                      {ministry.phone || "غير متوفر"}
                     </TableCell>
                     <TableCell className="text-center">
-                      {ministry.address || "-"}
+                      {ministry.address || "غير متوفر"}
                     </TableCell>
 
                     <TableCell className="text-center">

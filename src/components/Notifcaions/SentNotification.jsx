@@ -48,12 +48,14 @@ export default function SentNotification({ refetch }) {
       toast("يجب إدخال العنوان والرسالة");
       return;
     }
-    if (!formData.reportDate || !formData.message) {
-      toast("يجب إدخال التاريخ ");
+
+    if (!formData.reportDate) {
+      toast("يجب إدخال التاريخ");
       return;
     }
-    if (!formData.departmentId || !formData.message) {
-      toast("يجب اختيار قسم  ");
+
+    if (!formData.departmentId) {
+      toast("يجب اختيار قسم");
       return;
     }
 
@@ -82,7 +84,9 @@ export default function SentNotification({ refetch }) {
       }
 
       toast("تم إرسال الإشعار بنجاح");
-      refetch();
+      if (refetch) {
+        refetch();
+      }
       setFormData({
         userId: "",
         title: "",
@@ -118,27 +122,37 @@ export default function SentNotification({ refetch }) {
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               {/* اختيار المستخدمين */}
               <div className="space-y-1.5 sm:space-y-2">
-                <Label htmlFor="department" className="text-sm sm:text-base">
+                <Label htmlFor="users" className="text-sm sm:text-base">
                   الموظفين
                 </Label>
                 <Select
-                  placeholder={
-                    formData.userId ? formData.userId : "لا يوجد موظفين "
-                  }
                   value={formData.userId}
                   onValueChange={(value) =>
                     setFormData({ ...formData, userId: value })
                   }
+                  disabled={!users || users.length === 0}
                 >
                   <SelectTrigger className="text-sm sm:text-base">
-                    <SelectValue placeholder="اختر موظف" />
+                    <SelectValue
+                      placeholder={
+                        !users || users.length === 0
+                          ? "لا يوجد موظفين"
+                          : "اختر موظف"
+                      }
+                    />
                   </SelectTrigger>
                   <SelectContent>
-                    {users?.map((u) => (
-                      <SelectItem key={u.id} value={u.id.toString()}>
-                        {u.fullName}
+                    {!users || users.length === 0 ? (
+                      <SelectItem value="no-users" disabled>
+                        لا يوجد موظفين
                       </SelectItem>
-                    ))}
+                    ) : (
+                      users.map((u) => (
+                        <SelectItem key={u.id} value={u.id.toString()}>
+                          {u.fullName}
+                        </SelectItem>
+                      ))
+                    )}
                   </SelectContent>
                 </Select>
               </div>
@@ -187,16 +201,29 @@ export default function SentNotification({ refetch }) {
                     onValueChange={(value) =>
                       setFormData({ ...formData, departmentId: value })
                     }
+                    disabled={!departments || departments.length === 0}
                   >
                     <SelectTrigger className="text-sm sm:text-base">
-                      <SelectValue placeholder="اختر القسم" />
+                      <SelectValue
+                        placeholder={
+                          !departments || departments.length === 0
+                            ? "لا توجد أقسام"
+                            : "اختر القسم"
+                        }
+                      />
                     </SelectTrigger>
                     <SelectContent>
-                      {departments?.map((dept) => (
-                        <SelectItem key={dept.id} value={dept.id.toString()}>
-                          {dept.name}
+                      {!departments || departments.length === 0 ? (
+                        <SelectItem value="no-departments" disabled>
+                          لا توجد أقسام
                         </SelectItem>
-                      ))}
+                      ) : (
+                        departments.map((dept) => (
+                          <SelectItem key={dept.id} value={dept.id.toString()}>
+                            {dept.name}
+                          </SelectItem>
+                        ))
+                      )}
                     </SelectContent>
                   </Select>
                 </div>

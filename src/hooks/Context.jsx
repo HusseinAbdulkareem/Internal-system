@@ -14,6 +14,20 @@ export const ContextProvider = ({ children }) => {
   const userType = userToken?.userRole?.role?.name;
   const UserInfo = userToken?.user?.fullName;
   const id = userToken?.user?.id;
+
+  // Clear all auth data if no token exists
+  useEffect(() => {
+    if (!token) {
+      localStorage.removeItem("token");
+      localStorage.clear("token");
+      localStorage.removeItem("accessToken");
+      localStorage.clear("accessToken");
+      localStorage.removeItem("user");
+      localStorage.clear("user");
+      setUserToken(null);
+    }
+  }, [token]);
+
   useEffect(() => {
     if (token) {
       localStorage.setItem("token", token, { expires: 1 });

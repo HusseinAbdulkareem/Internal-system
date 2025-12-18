@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAxios } from "@/hooks/useAxios";
 
-function Export({ data, disabled = false }) {
+function Export({ data, disabled = false, refetch }) {
   const axios = useAxios();
   const [isUploading, setIsUploading] = useState(false);
 
@@ -17,6 +17,7 @@ function Export({ data, disabled = false }) {
         headers: { "Content-Type": "multipart/form-data" },
       });
       alert("تم رفع الملف بنجاح!");
+      refetch();
     } catch {
       alert("حدث خطأ أثناء رفع الملف!");
     } finally {
