@@ -20,11 +20,20 @@ export default function DeleteUsers({ data, refetch }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const axios = useAxios();
-
   const handleDelete = async () => {
+    if (
+      data.userRoles?.some(
+        (r) => r.role?.name === "Super Admin" || r.role?.name === "Admin"
+      )
+    ) {
+      toast("لا يمكن حذف المسخدم لديه صلاحيات ");
+      return;
+    }
+
     setIsDeleting(true);
     try {
       const response = await axios.delete(`users/${data.id}`);
+
       if (
         response.status === 400 ||
         response.status === 401 ||
@@ -33,16 +42,16 @@ export default function DeleteUsers({ data, refetch }) {
         response.status === 404 ||
         response.status === 500
       ) {
-        toast(response.data?.error?.message);
+        toast(response.data?.error?.message || "حدث خطأ أثناء الحذف");
         return;
       }
 
-      toast("تم حذف الحساب");
+      toast("تم حذف الحساب بنجاح");
 
       refetch();
       setIsOpen(false);
-    } catch {
-      toast("حدث خطأ أثناء حذف المستخدم");
+    } catch (error) {
+      toast("حدث خطأ أثناء حذف المستخدم", error);
     } finally {
       setIsDeleting(false);
     }
