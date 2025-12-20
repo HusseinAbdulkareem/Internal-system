@@ -256,8 +256,8 @@ export default function Dashboard() {
                     onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                     className={
                       page === 1
-                        ? "pointer-events-none bg-green-900   "
-                        : "cursor-pointer bg-green-900 "
+                        ? "pointer-events-none opacity-50 bg-green-900 text-white"
+                        : "cursor-pointer bg-green-900 text-white hover:bg-green-800"
                     }
                   />
                 </PaginationItem>
@@ -274,7 +274,11 @@ export default function Dashboard() {
                         <PaginationLink
                           onClick={() => setPage(pageNumber)}
                           isActive={page === pageNumber}
-                          className="cursor-pointer rounded-[50%] bg-green-900"
+                          className={
+                            page === pageNumber
+                              ? "cursor-pointer m-2 rounded-full bg-green-900 text-white hover:bg-green-800"
+                              : "cursor-pointer m-2 rounded-full hover:bg-green-100"
+                          }
                         >
                           {pageNumber}
                         </PaginationLink>
@@ -302,8 +306,8 @@ export default function Dashboard() {
                     }
                     className={
                       page === pagination.totalPages
-                        ? "pointer-events-none  bg-green-100 "
-                        : "cursor-pointer bg-green-900 "
+                        ? "pointer-events-none opacity-50 bg-green-900 text-white"
+                        : "cursor-pointer bg-green-900 text-white hover:bg-green-800"
                     }
                   />
                 </PaginationItem>

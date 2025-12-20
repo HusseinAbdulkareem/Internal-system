@@ -197,8 +197,8 @@ export default function Miinistrys() {
                   }
                   className={
                     currentPage === 1
-                      ? "pointer-events-none bg-green-900"
-                      : "cursor-pointer bg-green-900"
+                      ? "pointer-events-none opacity-50 bg-green-900 text-white"
+                      : "cursor-pointer bg-green-900 text-white hover:bg-green-800"
                   }
                 />
               </PaginationItem>
@@ -216,7 +216,11 @@ export default function Miinistrys() {
                       <PaginationLink
                         onClick={() => setCurrentPage(pageNumber)}
                         isActive={currentPage === pageNumber}
-                        className="cursor-pointer m-2 rounded-[50%]"
+                        className={
+                          currentPage === pageNumber
+                            ? "cursor-pointer m-2 rounded-full bg-green-900 text-white hover:bg-green-800"
+                            : "cursor-pointer m-2 rounded-full hover:bg-green-100"
+                        }
                       >
                         {pageNumber}
                       </PaginationLink>
@@ -244,8 +248,8 @@ export default function Miinistrys() {
                   }
                   className={
                     currentPage === pagination.totalPages
-                      ? "pointer-events-none bg-green-900"
-                      : "cursor-pointer bg-green-900"
+                      ? "pointer-events-none opacity-50 bg-green-900 text-white"
+                      : "cursor-pointer bg-green-900 text-white hover:bg-green-800"
                   }
                 />
               </PaginationItem>

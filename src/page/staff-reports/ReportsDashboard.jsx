@@ -134,11 +134,27 @@ export default function ReportsDashboard() {
                             )}
                           </Badge>
 
-                          <Badge variant="outline" className="text-sm">
+                          {/* <Badge variant="outline" className="text-sm">
                             تاريخ الإكمال:{" "}
                             {employee.date
                               ? new Date(employee.date).toLocaleDateString(
                                   "ar-IQ"
+                                )
+                              : "لم يكتمل بعد"}
+                          </Badge> */}
+
+                          <Badge variant="outline" className="text-sm">
+                            تاريخ الإكمال:{" "}
+                            {employee.date
+                              ? new Date(employee.date).toLocaleString(
+                                  "ar-IQ",
+                                  {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  }
                                 )
                               : "لم يكتمل بعد"}
                           </Badge>

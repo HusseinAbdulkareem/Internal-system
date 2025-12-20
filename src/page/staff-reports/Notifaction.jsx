@@ -10,7 +10,7 @@ function Notifaction() {
 
   return (
     <div className="min-h-screen p-2 sm:p-4 lg:p-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-9xl mx-auto">
         {/* Tabs Header */}
         <div className="flex gap-2 mb-6">
           {(userType === "Super Admin" ||
