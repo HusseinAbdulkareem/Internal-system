@@ -248,7 +248,7 @@ export default function Dashboard() {
 
         {/* pagination */}
         {pagination && pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between px-6 py-4 border-t">
+          <div className="flex items-center  gap-12 justify-between px-6 py-4 border-t">
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
@@ -256,8 +256,8 @@ export default function Dashboard() {
                     onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                     className={
                       page === 1
-                        ? "pointer-events-none opacity-50"
-                        : "cursor-pointer"
+                        ? "pointer-events-none bg-green-900   "
+                        : "cursor-pointer bg-green-900 "
                     }
                   />
                 </PaginationItem>
@@ -274,7 +274,7 @@ export default function Dashboard() {
                         <PaginationLink
                           onClick={() => setPage(pageNumber)}
                           isActive={page === pageNumber}
-                          className="cursor-pointer"
+                          className="cursor-pointer rounded-[50%] bg-green-900"
                         >
                           {pageNumber}
                         </PaginationLink>
@@ -302,8 +302,8 @@ export default function Dashboard() {
                     }
                     className={
                       page === pagination.totalPages
-                        ? "pointer-events-none opacity-50"
-                        : "cursor-pointer"
+                        ? "pointer-events-none  bg-green-100 "
+                        : "cursor-pointer bg-green-900 "
                     }
                   />
                 </PaginationItem>

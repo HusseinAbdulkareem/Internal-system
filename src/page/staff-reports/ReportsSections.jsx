@@ -67,6 +67,7 @@ export default function ReportsSections() {
             placeholder="ابحث باسم القسم..."
             className="pr-10 h-11"
             value={searchQuery}
+            // onKey={}
             onChange={(e) => {
               setSearchQuery(e.target.value);
               setCurrentPage(1);

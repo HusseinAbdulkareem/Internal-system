@@ -237,8 +237,8 @@ export default function Entities() {
                   }
                   className={
                     currentPage === 1
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
+                      ? "pointer-events-none bg-green-900"
+                      : "cursor-pointer bg-green-900"
                   }
                 />
               </PaginationItem>
@@ -256,7 +256,7 @@ export default function Entities() {
                       <PaginationLink
                         onClick={() => setCurrentPage(pageNumber)}
                         isActive={currentPage === pageNumber}
-                        className="cursor-pointer"
+                        className="cursor-pointer m-2 rounded-[50%]"
                       >
                         {pageNumber}
                       </PaginationLink>
@@ -284,8 +284,8 @@ export default function Entities() {
                   }
                   className={
                     currentPage === pagination.totalPages
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
+                      ? "pointer-events-none bg-green-900"
+                      : "cursor-pointer bg-green-900"
                   }
                 />
               </PaginationItem>
