@@ -99,15 +99,15 @@ export default function ReportsDashboard() {
                   className="hover:shadow-md transition-all duration-200 overflow-hidden"
                 >
                   <CardContent className="p-3 sm:p-4">
-                    <div
-                      className="flex items-start justify-between gap-3 cursor-pointer"
-                      onClick={() =>
-                        setExpandedId(
-                          expandedId === employee.id ? null : employee.id
-                        )
-                      }
-                    >
-                      <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-3">
+                      <div
+                        className="flex-1 min-w-0 cursor-pointer"
+                        onClick={() =>
+                          setExpandedId(
+                            expandedId === employee.id ? null : employee.id
+                          )
+                        }
+                      >
                         <h3 className="font-bold text-sm sm:text-base text-foreground mb-1 truncate">
                           {employee?.user?.fullName || "لا يوجد اسم الموظف"}
                         </h3>
@@ -134,15 +134,6 @@ export default function ReportsDashboard() {
                             )}
                           </Badge>
 
-                          {/* <Badge variant="outline" className="text-sm">
-                            تاريخ الإكمال:{" "}
-                            {employee.date
-                              ? new Date(employee.date).toLocaleDateString(
-                                  "ar-IQ"
-                                )
-                              : "لم يكتمل بعد"}
-                          </Badge> */}
-
                           <Badge variant="outline" className="text-sm">
                             تاريخ الإكمال:{" "}
                             {employee.date
@@ -158,27 +149,32 @@ export default function ReportsDashboard() {
                                 )
                               : "لم يكتمل بعد"}
                           </Badge>
-                          {/* 
-                          <div className="flex items-center gap-2">
-                            <DeleteReport
-                              className="w-4 h-4 text-blue-600 cursor-pointer mt-4"
-                              refetch={refetch}
-                            />
-                          </div> */}
                         </div>
                       </div>
 
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="shrink-0 h-8 w-8 sm:h-9 sm:w-9 p-0"
-                      >
-                        {expandedId === employee.id ? (
-                          <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5" />
-                        ) : (
-                          <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
-                        )}
-                      </Button>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <DeleteReport
+                          className="w-4 h-4 text-destructive cursor-pointer hover:text-destructive/80"
+                          refetch={refetch}
+                          data={employee}
+                        />
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 sm:h-9 sm:w-9 p-0"
+                          onClick={() =>
+                            setExpandedId(
+                              expandedId === employee.id ? null : employee.id
+                            )
+                          }
+                        >
+                          {expandedId === employee.id ? (
+                            <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5" />
+                          ) : (
+                            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+                          )}
+                        </Button>
+                      </div>
                     </div>
 
                     {/* Tasks  */}
@@ -215,16 +211,10 @@ export default function ReportsDashboard() {
                                 </p>
                               )}
 
-                              {expandedId === employee.id ? (
-                                <p className="text-sm text-muted-foreground mt-1">
-                                  الشكاوي:{" "}
-                                  {employee.complaints || "لا توجد ملاحظات"}
-                                </p>
-                              ) : (
-                                (<p className="text-sm text-muted-foreground mt-1">
-                                  الشكاوي: لا توجد شكاوي
-                                </p>)()
-                              )}
+                              <p className="text-sm text-muted-foreground mt-1">
+                                الشكاوي:{" "}
+                                {employee.complaints || "لا توجد شكاوي"}
+                              </p>
 
                               {task.notes ? (
                                 <p className="text-sm text-muted-foreground mt-1">
