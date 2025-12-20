@@ -73,7 +73,7 @@ export default function Reports() {
                         {report?.user?.fullName || "لا يوجد اسم"}
                       </h3>
                       <p className="text-xs text-muted-foreground">
-                        {report?.user?.username || ""}
+                        {report?.user?.username || "لا يوجد اسم مستخدم"}
                       </p>
                     </div>
                   </div>
@@ -186,8 +186,8 @@ export default function Reports() {
                   onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                   className={
                     page === 1
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
+                      ? "pointer-events-none bg-green-900"
+                      : "cursor-pointer bg-green-900"
                   }
                 />
               </PaginationItem>
@@ -204,7 +204,7 @@ export default function Reports() {
                       <PaginationLink
                         onClick={() => setPage(pageNumber)}
                         isActive={page === pageNumber}
-                        className="cursor-pointer"
+                        className="cursor-pointer m-2 rounded-[50%]"
                       >
                         {pageNumber}
                       </PaginationLink>
@@ -227,8 +227,8 @@ export default function Reports() {
                   }
                   className={
                     page === pagination.totalPages
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
+                      ? "pointer-events-none bg-green-900"
+                      : "cursor-pointer bg-green-900"
                   }
                 />
               </PaginationItem>
