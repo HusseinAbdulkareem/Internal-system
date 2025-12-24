@@ -113,8 +113,6 @@ export default function Reports() {
                             year: "numeric",
                             month: "numeric",
                             day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
                           })
                         : "لا يوجد تاريخ"}
                     </span>

@@ -74,7 +74,7 @@ export default function DeleteReport({ data, refetch }) {
             </span>
             <br />
             <br />
-            هل أنت متأكد من رغبتك في حذف هذا الطلب؟
+            هل أنت متأكد من رغبتك في حذف هذا التقرير
           </DialogDescription>
         </DialogHeader>
 

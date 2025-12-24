@@ -9,13 +9,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Edit2, Trash } from "lucide-react";
+import { Edit2 } from "lucide-react";
 import { useState } from "react";
 import { useAxios } from "@/hooks/useAxios";
 import toast from "react-hot-toast";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function UpdateReport({ data, refetch }) {
   const axios = useAxios();
@@ -26,10 +26,18 @@ export default function UpdateReport({ data, refetch }) {
     complaints: data?.complaints || "",
     obstacles: data?.obstacles || "",
     overtimeWork: data?.overtimeWork || "",
-    taskName: data?.tasks?.[0]?.taskName || "",
-    description: data?.tasks?.[0]?.description || "",
-    notes: data?.tasks?.[0]?.notes || "",
-    actionTaken: data?.tasks?.[0]?.actionTaken || "",
+    notes: data?.notes || "",
+    actionTaken: data?.actionTaken || "",
+    tasks: data?.tasks?.map((task) => ({
+      id: task.id,
+      taskName: task.taskName || "",
+      description: task.description || "",
+    })) || [
+      {
+        taskName: "",
+        description: "",
+      },
+    ],
   });
 
   const handleChange = (e) => {
@@ -37,25 +45,33 @@ export default function UpdateReport({ data, refetch }) {
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleTaskChange = (index, field, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      tasks: prev.tasks.map((task, i) =>
+        i === index ? { ...task, [field]: value } : task
+      ),
+    }));
+  };
+
   const handleSubmit = async (e) => {
     setLoading(true);
     e.preventDefault();
 
     const updateData = {
-      suggestions: formData.suggestions || "None",
-      complaints: formData.complaints || "None",
-      obstacles: formData.obstacles || "None",
-      overtimeWork: formData.overtimeWork || "None",
-      tasks: [
-        {
-          id: data?.tasks?.[0]?.id,
-          taskName: formData.taskName,
-          description: formData.description,
-
-          notes: formData.notes || undefined,
-          actionTaken: formData.actionTaken || undefined,
-        },
-      ],
+      suggestions: formData.suggestions || "",
+      complaints: formData.complaints || "",
+      obstacles: formData.obstacles || "",
+      overtimeWork: formData.overtimeWork || "",
+      notes: formData.notes || "",
+      actionTaken: formData.actionTaken || "",
+      tasks: formData.tasks
+        .filter((task) => task.taskName && task.description)
+        .map((task) => ({
+          id: task.id || undefined,
+          taskName: task.taskName,
+          description: task.description,
+        })),
     };
 
     try {
@@ -88,7 +104,7 @@ export default function UpdateReport({ data, refetch }) {
         </Button>
       </DialogTrigger>
       <DialogContent
-        className="sm:max-w-[750px] max-h-[90vh] overflow-y-auto"
+        className="sm:max-w-[900px] max-h-[90vh] overflow-y-auto"
         dir="rtl"
       >
         <DialogHeader>
@@ -98,34 +114,58 @@ export default function UpdateReport({ data, refetch }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="  gap-4 py-4">
-          {/*  information task */}
-          <div className="grid gap-2 mt-8">
-            <Label htmlFor="taskName">اسم المهمة</Label>
-            <Input
-              id="taskName"
-              name="taskName"
-              value={formData.taskName}
-              onChange={handleChange}
-              placeholder="أدخل اسم المهمة"
-            />
-          </div>
-
-          {/* description and notes */}
-          <div className="grid grid-cols-1  gap-3 mt-6">
-            <div className="grid gap-2">
-              <Label htmlFor="description">الوصف</Label>
-              <Textarea
-                id="description"
-                name="description"
-                value={formData.description}
-                onChange={handleChange}
-                placeholder="أدخل وصف المهمة"
-                rows={3}
-              />
+        <div className="gap-4 py-4">
+          {/* المهام */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <Label className="text-lg font-semibold">المهام</Label>
             </div>
 
-            <div className="grid gap-2 mt-4">
+            {formData.tasks.map((task, index) => (
+              <Card key={index}>
+                <CardContent className="p-4 space-y-3 border border-gray-600 rounded-lg">
+                  <div className="flex items-center justify-between">
+                    <Label className="font-semibold">المهمة {index + 1}</Label>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3">
+                    <div className="space-y-2">
+                      <Label>
+                        اسم المهمة <span className="text-red-500">*</span>
+                      </Label>
+                      <Textarea
+                        placeholder="مثال: مراجعة الكود"
+                        value={task.taskName}
+                        onChange={(e) =>
+                          handleTaskChange(index, "taskName", e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>
+                        الوصف <span className="text-red-500">*</span>
+                      </Label>
+                      <Textarea
+                        placeholder="وصف تفصيلي للمهمة..."
+                        rows={3}
+                        value={task.description}
+                        onChange={(e) =>
+                          handleTaskChange(index, "description", e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <hr className="my-6" />
+
+          {/* الملاحظات والإجراءات */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <div className="grid gap-2">
               <Label htmlFor="notes">الملاحظات</Label>
               <Textarea
                 id="notes"
@@ -133,6 +173,19 @@ export default function UpdateReport({ data, refetch }) {
                 value={formData.notes}
                 onChange={handleChange}
                 placeholder="أدخل الملاحظات"
+                rows={3}
+              />
+            </div>
+
+            <div className="grid gap-2">
+              <Label htmlFor="actionTaken">الإجراء المتخذ</Label>
+              <Textarea
+                id="actionTaken"
+                name="actionTaken"
+                value={formData.actionTaken}
+                onChange={handleChange}
+                placeholder="أدخل الإجراء المتخذ"
+                rows={3}
               />
             </div>
           </div>

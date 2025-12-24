@@ -154,23 +154,52 @@ export default function CreateReport() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // التحقق من القسم
+    if (!formData.departmentId) {
+      toast("يرجى اختيار القسم");
+      return;
+    }
+
+    // التحقق من جميع حقول المهام المطلوبة
+    for (let i = 0; i < formData.tasks.length; i++) {
+      const task = formData.tasks[i];
+
+      if (!task.taskName || !task.taskName.trim()) {
+        toast(`يرجى إدخال اسم المهمة ${i + 1}`);
+        return;
+      }
+
+      if (!task.description || !task.description.trim()) {
+        toast(`يرجى إدخال وصف المهمة ${i + 1}`);
+        return;
+      }
+
+      if (!task.startTime) {
+        toast(`يرجى إدخال وقت البدء للمهمة ${i + 1}`);
+        return;
+      }
+
+      if (!task.endTime) {
+        toast(`يرجى إدخال وقت الانتهاء للمهمة ${i + 1}`);
+        return;
+      }
+    }
+
     const reportData = {
       date: formData.date,
       departmentId: parseInt(formData.departmentId),
-      tasks: formData.tasks
-        .filter((task) => task.taskName && task.description)
-        .map((task) => ({
-          taskName: task.taskName,
-          description: task.description,
-          startTime: task.startTime || undefined,
-          endTime: task.endTime || undefined,
-        })),
-      notes: formData.notes || "None",
-      actionTaken: formData.actionTaken || "None",
-      suggestions: formData.suggestions || "None",
-      complaints: formData.complaints || "None",
-      obstacles: formData.obstacles || "None",
-      overtimeWork: formData.overtimeWork || "None",
+      tasks: formData.tasks.map((task) => ({
+        taskName: task.taskName,
+        description: task.description,
+        startTime: task.startTime,
+        endTime: task.endTime,
+      })),
+      notes: formData.notes || "",
+      actionTaken: formData.actionTaken || "",
+      suggestions: formData.suggestions || "",
+      complaints: formData.complaints || "",
+      obstacles: formData.obstacles || "",
+      overtimeWork: formData.overtimeWork || "",
     };
 
     createReportMutation.mutate(reportData);

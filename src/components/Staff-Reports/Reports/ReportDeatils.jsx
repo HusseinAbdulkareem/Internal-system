@@ -24,7 +24,6 @@ import { Button } from "@/components/ui/button";
 function ReportDeatils({ data }) {
   const [open, setOpen] = useState(false);
 
-  // تنسيق الوقت
   const formatTime = (time) => {
     if (!time) return "";
     return time;
@@ -38,8 +37,11 @@ function ReportDeatils({ data }) {
           عرض التفاصيل
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto">
-        <DialogHeader>
+      <DialogContent
+        className="max-w-4xl max-h-[85vh] overflow-y-auto "
+        dir="rtl"
+      >
+        <DialogHeader className="border-b pb-3 mt-4">
           <DialogTitle className="text-xl font-bold flex items-center gap-2">
             <ClipboardList className="w-5 h-5" />
             تفاصيل التقرير اليومي
