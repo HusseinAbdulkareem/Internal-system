@@ -9,9 +9,9 @@ function Layout() {
   const routes = HandleRoutes();
 
   return (
-    <SideBar>
-      <div className="p-6" dir="rtl">
-        <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<LoadingScreen />}>
+      <SideBar>
+        <div className="p-6" dir="rtl">
           <Routes>
             {routes?.map((route) => (
               <Route
@@ -22,9 +22,9 @@ function Layout() {
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
-      </div>
-    </SideBar>
+        </div>
+      </SideBar>
+    </Suspense>
   );
 }
 
