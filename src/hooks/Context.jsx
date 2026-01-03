@@ -15,7 +15,6 @@ export const ContextProvider = ({ children }) => {
   const UserInfo = userToken?.user?.fullName;
   const id = userToken?.user?.id;
 
-  // Clear all auth data if no token exists
   useEffect(() => {
     if (!token) {
       localStorage.removeItem("token");
