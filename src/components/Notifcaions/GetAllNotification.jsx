@@ -1,12 +1,6 @@
 import { useContext, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Bell,
-  Calendar,
-  User,
-  Briefcase,
-  Send,
-} from "lucide-react";
+import { Bell, Calendar, User, Briefcase, Send } from "lucide-react";
 import {
   Pagination,
   PaginationContent,
@@ -37,7 +31,7 @@ export default function GetAllNotification() {
     queryKey: ["notifications", page],
     queryFn: async () => {
       const response = await axios.get(
-        `notifications?page=${page}&limit=${limit}`
+        `notifications?page=${page}&limit=${limit}`,
       );
       return response.data?.data || {};
     },
@@ -71,7 +65,7 @@ export default function GetAllNotification() {
 
   return (
     <div className="p-2 sm:p-4 lg:p-6">
-      <div className="max-w-7xl mx-auto ">
+      <div className="max-w-9xl mx-auto ">
         <Card>
           <CardHeader className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
@@ -124,7 +118,7 @@ export default function GetAllNotification() {
                               <Briefcase className="w-3 h-3 sm:w-4 sm:h-4" />
                               <span>
                                 {getDepartmentName(
-                                  notification.metadata.departmentId
+                                  notification.metadata.departmentId,
                                 )}
                               </span>
                             </div>
@@ -143,7 +137,7 @@ export default function GetAllNotification() {
                             <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                             <span>
                               {new Date(
-                                notification.createdAt
+                                notification.createdAt,
                               ).toLocaleDateString("ar-EG", {
                                 year: "numeric",
                                 month: "short",

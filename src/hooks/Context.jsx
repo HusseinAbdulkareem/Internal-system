@@ -4,7 +4,7 @@ export const ContextProvider = ({ children }) => {
   const [token, setToken] = useState(
     localStorage.getItem("accessToken") ||
       localStorage.getItem("accessToken") ||
-      null
+      null,
   );
   const [userToken, setUserToken] = useState(() => {
     const user = localStorage.getItem("user");
@@ -16,20 +16,8 @@ export const ContextProvider = ({ children }) => {
   const id = userToken?.user?.id;
 
   useEffect(() => {
-    if (!token) {
-      localStorage.removeItem("token");
-      localStorage.clear("token");
-      localStorage.removeItem("accessToken");
-      localStorage.clear("accessToken");
-      localStorage.removeItem("user");
-      localStorage.clear("user");
-      setUserToken(null);
-    }
-  }, [token]);
-
-  useEffect(() => {
     if (token) {
-      localStorage.setItem("token", token, { expires: 1 });
+      localStorage.setItem("token", token);
       localStorage.setItem("accessToken", token);
     } else {
       localStorage.removeItem("token");
@@ -37,7 +25,7 @@ export const ContextProvider = ({ children }) => {
     }
 
     if (userToken) {
-      localStorage.setItem("user", JSON.stringify(userToken), { expires: 1 });
+      localStorage.setItem("user", JSON.stringify(userToken));
     } else {
       localStorage.removeItem("user");
     }

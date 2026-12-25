@@ -77,7 +77,7 @@ export default function SentNotification({ refetch }) {
 
       const response = await axios.post(
         "notifications/send-to-users",
-        notificationData
+        notificationData,
       );
 
       if (response.status >= 400) {
@@ -100,7 +100,7 @@ export default function SentNotification({ refetch }) {
       toast(
         error.response?.data?.error?.message ||
           error.response?.data?.message ||
-          "حدث خطأ أثناء إرسال الإشعار"
+          "حدث خطأ أثناء إرسال الإشعار",
       );
     } finally {
       setIsLoading(false);
@@ -109,7 +109,7 @@ export default function SentNotification({ refetch }) {
 
   return (
     <div className="p-2 sm:p-4 lg:p-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-9xl mx-auto">
         <Card>
           <CardHeader className="p-3 sm:p-6">
             <div className="flex items-center gap-2 sm:gap-3">

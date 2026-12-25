@@ -40,8 +40,8 @@ export default function Users() {
   const { userType, UserInfo } = useContext(Context);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  // const [searchQuery, setSearchQuery] = useState("");
 
+  console.log(setPageSize);
   const configQuery = GetAllUsers(currentPage, pageSize);
   const { data, isLoading, isError, refetch } = useQuery(configQuery);
 
@@ -152,9 +152,9 @@ export default function Users() {
 
                     <TableCell className="text-center">
                       {user.userDepartments && user.userDepartments.length > 0
-                        ? user.userDepartments.map(
-                            (dep) => dep.department?.name
-                          )
+                        ? user.userDepartments
+                            .map((dep) => dep.department?.name)
+                            .join(", ")
                         : "-"}
                     </TableCell>
                     <TableCell className="text-center">
@@ -265,7 +265,7 @@ export default function Users() {
                 <PaginationNext
                   onClick={() =>
                     setCurrentPage((prev) =>
-                      Math.min(prev + 1, pagination.totalPages)
+                      Math.min(prev + 1, pagination.totalPages),
                     )
                   }
                   className={

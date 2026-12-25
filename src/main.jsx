@@ -9,7 +9,7 @@ import { BrowserRouter } from "react-router-dom";
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
-  <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+  <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
     <ContextProvider>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
@@ -24,5 +24,5 @@ createRoot(document.getElementById("root")).render(
         </BrowserRouter>
       </QueryClientProvider>
     </ContextProvider>
-  </ThemeProvider>
+  </ThemeProvider>,
 );

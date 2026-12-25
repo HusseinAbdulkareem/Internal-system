@@ -17,16 +17,16 @@ const Dashboard = lazy(() => import("@/page/beneficiary-system/Dashbord"));
 const Ministrys = lazy(() => import("@/page/beneficiary-system/Ministrys"));
 const Entities = lazy(() => import("@/page/beneficiary-system/Entities"));
 const Users = lazy(() => import("@/page/Users"));
-const ReportsDashboard = lazy(() =>
-  import("@/page/staff-reports/ReportsDashboard")
+const ReportsDashboard = lazy(
+  () => import("@/page/staff-reports/ReportsDashboard"),
 );
 const Reports = lazy(() => import("@/page/staff-reports/Reports"));
 const CreateReport = lazy(() => import("@/page/staff-reports/CreateReport"));
-const ReportsSections = lazy(() =>
-  import("@/page/staff-reports/ReportsSections")
+const ReportsSections = lazy(
+  () => import("@/page/staff-reports/ReportsSections"),
 );
-const Portfolio = lazy(() =>
-  import("@/components/Staff-Reports/users/Portfolio")
+const Portfolio = lazy(
+  () => import("@/components/Staff-Reports/users/Portfolio"),
 );
 
 export const HandleRoutes = () => {
@@ -107,81 +107,6 @@ export const HandleRoutes = () => {
         name: " مستخدمين النظام",
       },
       { path: "/users", component: Users, icon: UsersIcon, name: "المستخدمين" },
-    ];
-  }
-
-  if (UserInfo === "Najla Sadek") {
-    return [
-      {
-        path: "/",
-        component: ReportsDashboard,
-        icon: BarChart,
-        name: "احصائيات التقارير",
-      },
-
-      {
-        path: "/reports",
-        component: Reports,
-        icon: FileText,
-        name: "التقرير اليومي",
-      },
-
-      {
-        path: "/create-report",
-        component: CreateReport,
-        icon: FilePlus,
-        name: "انشاء تقرير",
-      },
-      {
-        path: "/reports-sections",
-        component: ReportsSections,
-        icon: FolderKanban,
-        name: "الاقسام ",
-      },
-
-      {
-        path: "/notifaction",
-        component: NotificationProvider,
-        icon: Bell,
-        name: "الاشعارات",
-      },
-
-      { path: "/portfolio/:userId", component: Portfolio },
-
-      {
-        type: "header",
-        name: "الجهات  المستفيدة",
-      },
-
-      {
-        path: "/dashboard",
-        component: Dashboard,
-        icon: BarChart,
-        name: " الجهات المستفيدة",
-      },
-      {
-        path: "/ministrys",
-        component: Ministrys,
-        icon: Building2,
-        name: "الوزارات",
-      },
-      {
-        path: "/entities",
-        component: Entities,
-        icon: Layers,
-        name: "التشكيلات",
-      },
-
-      {
-        type: "header",
-        name: " مستخدمين النظام",
-      },
-      {
-        path: "/users",
-        component: Users,
-        icon: UsersIcon,
-        name: "المستخدمين",
-      },
     ];
   }
 

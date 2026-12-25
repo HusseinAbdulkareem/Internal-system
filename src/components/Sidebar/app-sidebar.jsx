@@ -11,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
 
 import { HandleRoutes } from "../../routes/index";
@@ -24,7 +25,7 @@ export function AppSidebar({ ...props }) {
   const allRoutes = HandleRoutes();
   // فلتر الصفحات اللي عندها name (routes أو headers)
   const sidebarItems = allRoutes.filter(
-    (route) => route.name && (route.path || route.type === "header")
+    (route) => route.name && (route.path || route.type === "header"),
   );
 
   const handleLogout = () => {
@@ -33,24 +34,59 @@ export function AppSidebar({ ...props }) {
   };
 
   return (
-    <Sidebar {...props} dir="rtl" className="border-r">
+    <Sidebar
+      {...props}
+      dir="rtl"
+      className="border-r min-h-screen"
+      style={{
+        background:
+          "linear-gradient(to bottom, hsl(var(--sidebar-background)), hsl(var(--background)))",
+        color: "hsl(var(--sidebar-foreground))",
+      }}
+    >
       {/* العنوان */}
-      <SidebarHeader className="border-b p-3">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <img src="WhatsApp Image 2025-11-19 at 14.04.54.jpeg" alt="title" />
+      <SidebarHeader
+        className="border-b p-2"
+        style={{ background: "hsla(var(--card),0.8)" }}
+      >
+        <div className="flex items-center gap-4">
+          <div
+            className="flex h-12 w-12 items-center justify-center rounded-full shadow-md border-2 border-white overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(to bottom right, hsl(var(--primary)), hsl(var(--primary)/.7))",
+            }}
+          >
+            <img
+              src="WhatsApp Image 2025-11-19 at 14.04.54.jpeg"
+              alt="title"
+              className="h-12 w-12 object-cover rounded-full"
+            />
           </div>
           <div className="flex flex-col">
-            <h2 className="text-base font-bold">نظام الإدارة</h2>
-            <p className="text-xs text-muted-foreground">لوحة التحكم</p>
+            <h2
+              className="text-base font-extrabold tracking-wide mb-1"
+              style={{ color: "hsl(var(--foreground))" }}
+            >
+              وزارة الصناعة والمعادن
+            </h2>
+            <p
+              className="text-xs font-medium opacity-80"
+              style={{ color: "hsl(var(--muted-foreground))" }}
+            >
+              نظام إدارة الشركات التابعة
+            </p>
           </div>
         </div>
       </SidebarHeader>
 
       {/* المحتوى */}
-      <SidebarContent>
+      <SidebarContent className="py-6">
         <SidebarGroup>
-          <SidebarGroupLabel className="px-2 py-2 font-medium mr-2  underline">
+          <SidebarGroupLabel
+            className="px-6 py-2 font-bold text-[15px] mb-3 tracking-wide text-primary/90"
+            style={{ color: "hsl(var(--sidebar-foreground))" }}
+          >
             القائمة الرئيسية
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -59,14 +95,15 @@ export function AppSidebar({ ...props }) {
                 // إذا كان header
                 if (item.type === "header") {
                   return (
-                    <div
-                      key={index}
-                      className="px-2 py-2 font-medium mr-  underline"
-                    >
-                      <h3 className="text-[12px]  text-muted-foreground">
+                    <React.Fragment key={index}>
+                      <div
+                        className="px-6 py-2 font-semibold uppercase tracking-widest text-[12px] mt-4 mb-2 opacity-80"
+                        style={{ color: "hsl(var(--muted-foreground))" }}
+                      >
                         {item.name}
-                      </h3>
-                    </div>
+                      </div>
+                      <SidebarSeparator className="my-2" />
+                    </React.Fragment>
                   );
                 }
 
@@ -75,10 +112,36 @@ export function AppSidebar({ ...props }) {
                 const Icon = item.icon;
                 return (
                   <SidebarMenuItem key={item.path}>
-                    <SidebarMenuButton asChild isActive={isActive} className="py-5">
-                      <Link to={item.path} className="flex items-center gap-3 ">
-                        <Icon className="h-4 w-4 " />
-                        <span className="font-medium">{item.name}</span>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive}
+                      className={`py-3 px-5 rounded-lg transition-all duration-150 flex items-center gap-4 text-[15px] ${isActive ? "font-bold shadow-lg ring-2 ring-primary/20" : "hover:opacity-90"}`}
+                      style={
+                        isActive
+                          ? {
+                              background: "hsl(var(--sidebar-accent))",
+                              color: "hsl(var(--sidebar-primary))",
+                              boxShadow: "0 2px 12px 0 rgba(0,0,0,0.08)",
+                            }
+                          : {
+                              background: "transparent",
+                              color: "hsl(var(--sidebar-foreground))",
+                            }
+                      }
+                    >
+                      <Link
+                        to={item.path}
+                        className="flex items-center gap-4 w-full"
+                      >
+                        <Icon
+                          className="h-6 w-6"
+                          style={{
+                            color: isActive
+                              ? "hsl(var(--primary))"
+                              : "hsl(var(--muted-foreground))",
+                          }}
+                        />
+                        <span className="truncate">{item.name}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -90,8 +153,19 @@ export function AppSidebar({ ...props }) {
       </SidebarContent>
 
       {/* معلومات المستخدم وتسجيل الخروج */}
-      <SidebarFooter className="border-t p-4">
-        <Button onClick={handleLogout} className="w-full">
+      <SidebarFooter
+        className="border-t p-6"
+        style={{ background: "hsla(var(--card),0.8)" }}
+      >
+        <Button
+          onClick={handleLogout}
+          className="w-full font-bold py-2 rounded-lg shadow-md transition-all duration-150 text-base"
+          style={{
+            background:
+              "linear-gradient(to right, hsl(var(--primary)), hsl(var(--primary)/.8))",
+            color: "hsl(var(--primary-foreground))",
+          }}
+        >
           تسجيل الخروج
         </Button>
       </SidebarFooter>

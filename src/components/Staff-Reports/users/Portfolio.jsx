@@ -52,8 +52,8 @@ function Portfolio() {
   }
 
   return (
-    <div className="p-12">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <div className="p-12 bg-background h-[50vh]">
+      <div className="max-w-auto mx-auto space-y-6  ">
         {/* Header Card */}
         <Card className="bg-gradient-to-r border-0 shadow-lg">
           <CardHeader className="pb-3">

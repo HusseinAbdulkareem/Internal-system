@@ -122,7 +122,7 @@ export default function CreateReport() {
     setFormData((prev) => ({
       ...prev,
       tasks: prev.tasks.map((task, i) =>
-        i === index ? { ...task, [field]: value } : task
+        i === index ? { ...task, [field]: value } : task,
       ),
     }));
   };
@@ -228,7 +228,7 @@ export default function CreateReport() {
 
   return (
     <div className="min-h-screen p-4 sm:p-6 ">
-      <div className="max-w-7xl mx-auto rounded-xl">
+      <div className="max-w-9xl mx-auto rounded-xl">
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl sm:text-3xl text-center">
@@ -277,10 +277,10 @@ export default function CreateReport() {
                             isLoading
                               ? "جاري التحميل..."
                               : isError
-                              ? "حدث خطأ في تحميل الأقسام"
-                              : !Department || Department.length === 0
-                              ? "لا توجد أقسام"
-                              : "اختر القسم"
+                                ? "حدث خطأ في تحميل الأقسام"
+                                : !Department || Department.length === 0
+                                  ? "لا توجد أقسام"
+                                  : "اختر القسم"
                           }
                         />
                       </SelectTrigger>
@@ -360,7 +360,7 @@ export default function CreateReport() {
                                 handleTaskChange(
                                   index,
                                   "taskName",
-                                  e.target.value
+                                  e.target.value,
                                 )
                               }
                             />
@@ -378,7 +378,7 @@ export default function CreateReport() {
                                 handleTaskChange(
                                   index,
                                   "description",
-                                  e.target.value
+                                  e.target.value,
                                 )
                               }
                             />
@@ -397,7 +397,7 @@ export default function CreateReport() {
                                   handleTaskChange(
                                     index,
                                     "startTime",
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                               />
@@ -415,7 +415,7 @@ export default function CreateReport() {
                                   handleTaskChange(
                                     index,
                                     "endTime",
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                               />

@@ -52,16 +52,7 @@ export default function ReportsDashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="w-full max-w-7xl mx-auto px-3 py-4 sm:px-4 sm:py-6 space-y-4 sm:space-y-6">
-        <div className="text-center sm:text-right">
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
-            لوحة التحكم
-          </h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-1">
-            متابعة تقارير الموظفين
-          </p>
-        </div>
-
+      <div className="w-full max-w-9xl mx-auto px-3 py-4 sm:px-4 sm:py-6 space-y-4 sm:space-y-6">
         {/* Statistics  */}
         <Statistic />
 
@@ -69,7 +60,7 @@ export default function ReportsDashboard() {
         <Card>
           <CardContent className="p-3 sm:p-4">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 hs4 w-4 text-muted-foreground pointer-events-none" />
               <Input
                 placeholder="ابحث عن موظف..."
                 className="pr-10 h-10 sm:h-11 text-sm sm:text-base"
@@ -104,7 +95,7 @@ export default function ReportsDashboard() {
                         className="flex-1 min-w-0 cursor-pointer"
                         onClick={() =>
                           setExpandedId(
-                            expandedId === employee.id ? null : employee.id
+                            expandedId === employee.id ? null : employee.id,
                           )
                         }
                       >
@@ -145,7 +136,7 @@ export default function ReportsDashboard() {
                                     day: "2-digit",
                                     hour: "2-digit",
                                     minute: "2-digit",
-                                  }
+                                  },
                                 )
                               : "لم يكتمل بعد"}
                           </Badge>
@@ -164,7 +155,7 @@ export default function ReportsDashboard() {
                           className="h-8 w-8 sm:h-9 sm:w-9 p-0"
                           onClick={() =>
                             setExpandedId(
-                              expandedId === employee.id ? null : employee.id
+                              expandedId === employee.id ? null : employee.id,
                             )
                           }
                         >
